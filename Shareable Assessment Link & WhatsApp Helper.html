@@ -1,0 +1,2970 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>English Learning Hub – Grade 5 | SAS 1 Prep</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka & Nunito -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Canvas Confetti for celebratory moments -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fredoka', 'cursive', 'sans-serif'],
+            sans: ['Nunito', 'sans-serif'],
+          },
+          colors: {
+            pastelBlue: {
+              50: '#F0F9FF',
+              100: '#E0F2FE',
+              200: '#BAE6FD',
+              400: '#38BDF8',
+              500: '#0EA5E9',
+              600: '#0284C7',
+            },
+            cream: {
+              50: '#FFFDF7',
+              100: '#FEFCE8',
+              200: '#FEF9C3',
+            },
+            softYellow: {
+              300: '#FDE047',
+              400: '#FACC15',
+              500: '#EAB308',
+            },
+          },
+          boxShadow: {
+            soft: '0 10px 25px -5px rgba(56, 189, 248, 0.14), 0 8px 10px -6px rgba(15, 23, 42, 0.05)',
+            card: '0 4px 20px rgba(15, 23, 42, 0.06)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FFFDF7;
+      color: #1E293B;
+      font-family: 'Nunito', sans-serif;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+    .vocab-card {
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+    }
+    .vocab-card:hover {
+      transform: translateY(-4px) scale(1.01);
+    }
+    .tab-pill {
+      transition: all 0.2s ease;
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float {
+      animation: floatSlow 3.5s ease-in-out infinite;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F0F9FF;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #BAE6FD;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #38BDF8;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-gradient-to-b from-pastelBlue-50 via-cream-50 to-cream-100 text-slate-800">
+
+  <!-- Toast Notification Banner -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-pastelBlue-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <a href="#/learn" onclick="navigateTo('learn'); return false;" class="flex items-center gap-3 group">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-pastelBlue-400 to-pastelBlue-600 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-display text-lg sm:text-xl font-bold text-slate-800 tracking-tight">English Learning Hub – Grade 5</span>
+            <span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-softYellow-300 text-slate-800">SAS 1</span>
+          </div>
+          <p class="text-xs text-slate-500 font-semibold">Interactive Learning &amp; SAS Preparation – Semester 1</p>
+        </div>
+      </a>
+
+      <!-- Navigation Pills -->
+      <nav class="flex items-center gap-1.5 sm:gap-2 bg-pastelBlue-50 p-1.5 rounded-2xl border border-pastelBlue-200">
+        <button id="nav-learn" onclick="navigateTo('learn')" class="tab-pill px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5">
+          <span>📚</span>
+          <span>Learning Room</span>
+        </button>
+        <button id="nav-test" onclick="navigateTo('test')" class="tab-pill px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5">
+          <span>✍️</span>
+          <span>SAS Test (35)</span>
+        </button>
+        <button id="nav-teacher" onclick="navigateTo('teacher')" class="tab-pill px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5">
+          <span>👩‍🏫</span>
+          <span>Teacher</span>
+        </button>
+      </nav>
+
+      <!-- Quick Share Test Actions & Sync Status -->
+      <div class="flex items-center gap-2">
+        <button onclick="copyTestLink()" class="px-3 py-1.5 rounded-full bg-pastelBlue-100 hover:bg-pastelBlue-200 text-pastelBlue-800 border border-pastelBlue-300 text-xs font-extrabold flex items-center gap-1 transition" title="Salin Link Soal SAS 1">
+          <span>📋</span>
+          <span class="hidden md:inline">Salin Link Soal</span>
+        </button>
+        <button onclick="shareAssessmentOnWhatsApp()" class="px-3 py-1.5 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-extrabold flex items-center gap-1 shadow-xs transition" title="Bagikan Link Soal ke WhatsApp">
+          <span>💬</span>
+          <span class="hidden sm:inline">Bagikan Link Soal ke WhatsApp</span>
+        </button>
+        <div class="hidden xl:flex items-center gap-2 text-xs font-bold px-3 py-1.5 rounded-full bg-cream-100 border border-amber-200 text-slate-700" id="db-status-badge">
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse" id="db-status-dot"></span>
+          <span id="db-status-text">Connecting Cloud Sync...</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Application Container -->
+  <main id="app-root" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <!-- Dynamic Views Rendered Here -->
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-pastelBlue-100 py-5 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <div class="flex items-center gap-2 font-semibold">
+        <span class="text-base">🌟</span>
+        <span>Designed specially for <strong>Kak Nabila</strong> – Grade 5 Elementary English (Kurikulum Merdeka)</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <button onclick="openShareModal()" class="text-pastelBlue-600 hover:underline font-bold">🔗 Shareable Links</button>
+        <span>•</span>
+        <span>You can do it! Keep learning! 💪</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Custom Modal Container -->
+  <div id="modal-backdrop" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div id="modal-box" class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border-2 border-pastelBlue-200 transform transition-all max-h-[90vh] overflow-y-auto">
+      <!-- Dynamic Modal Content -->
+    </div>
+  </div>
+
+  <!-- Application Data & Logic -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      signInAnonymously,
+      signInWithCustomToken,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      updateDoc,
+      onSnapshot,
+      collection
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // =========================================================================
+    // 1. CURRICULUM CONTENT: 5 UNITS FOR GRADE 5 SEMESTER 1
+    // =========================================================================
+    const UNITS_DATA = [
+      {
+        id: 1,
+        code: "Unit 1",
+        title: "What a Delicious Bakso!",
+        topic: "Tastes of Food and Drinks",
+        badgeColor: "bg-rose-100 text-rose-700 border-rose-200",
+        accentBg: "from-rose-50 to-amber-50",
+        objectives: [
+          "Identify and pronounce 8 common taste & food description words in English.",
+          "Ask and answer questions about how food and drinks taste.",
+          "Describe favorite Indonesian foods (like bakso, es teh, rujak) using simple sentences."
+        ],
+        explanationID: "Di Unit 1, Kak Nabila belajar kosakata tentang rasa makanan dan minuman (tastes of food and drinks). Untuk menanyakan rasa makanan/minuman, kita gunakan: 'How does it taste?' dan menjawab dengan 'It tastes + kata sifat rasa' atau 'The bakso is spicy and delicious.'",
+        vocabulary: [
+          { en: "Sweet", id: "Manis", emoji: "🍭", sample: "Ice tea is sweet." },
+          { en: "Sour", id: "Asam", emoji: "🍋", sample: "Lime juice is sour." },
+          { en: "Salty", id: "Asin", emoji: "🧂", sample: "Salted fish is salty." },
+          { en: "Spicy", id: "Pedas", emoji: "🌶️", sample: "Sambal is very spicy." },
+          { en: "Bitter", id: "Pahit", emoji: "☕", sample: "Black coffee without sugar is bitter." },
+          { en: "Delicious", id: "Lezat / Enak", emoji: "😋", sample: "Mother's fried rice is delicious!" },
+          { en: "Tasteless", id: "Hambar", emoji: "💧", sample: "Plain water is tasteless." },
+          { en: "Savory", id: "Gurih", emoji: "🍲", sample: "The chicken soup is savory." }
+        ],
+        examples: [
+          { en: "The bakso is spicy and delicious.", id: "Baksonya pedas dan lezat." },
+          { en: "How does the mango taste? It tastes sweet and sour.", id: "Bagaimana rasa mangganya? Rasanya manis dan asam." },
+          { en: "I don't like bitter medicine.", id: "Aku tidak suka obat yang pahit." }
+        ],
+        dialogue: [
+          { speaker: "Kak Nabila", text: "What are you eating, Rina?", trans: "Kamu sedang makan apa, Rina?" },
+          { speaker: "Rina", text: "I am eating a bowl of meatballs (bakso) with chili sauce.", trans: "Aku sedang makan semangkuk bakso dengan saus cabai." },
+          { speaker: "Kak Nabila", text: "How does it taste?", trans: "Bagaimana rasanya?" },
+          { speaker: "Rina", text: "It is spicy, savory, and very delicious!", trans: "Rasanya pedas, gurih, dan sangat lezat!" }
+        ],
+        notes: [
+          "Gunakan 'How does it taste?' untuk benda tunggal (1 makanan/minuman).",
+          "Tambahkan huruf -s pada kata kerja 'taste' setelah subjek 'It' -> 'It tastes sweet.'",
+          "Kata seru kekaguman: 'What a delicious bakso!' artinya 'Betapa lezatnya bakso ini!'"
+        ],
+        illustration: `
+          <svg viewBox="0 0 220 160" class="w-48 h-36 mx-auto animate-float">
+            <ellipse cx="110" cy="138" rx="68" ry="12" fill="#BAE6FD" opacity="0.6"/>
+            <path d="M45 78 C45 122, 175 122, 175 78 Z" fill="#38BDF8" stroke="#0284C7" stroke-width="3"/>
+            <ellipse cx="110" cy="78" rx="65" ry="16" fill="#FEF9C3" stroke="#0284C7" stroke-width="3"/>
+            <circle cx="88" cy="76" r="12" fill="#A16207"/>
+            <circle cx="114" cy="73" r="13" fill="#854D0E"/>
+            <circle cx="134" cy="79" r="11" fill="#A16207"/>
+            <path d="M72 82 Q95 92 125 82" stroke="#16A34A" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <circle cx="102" cy="84" r="4" fill="#EF4444"/>
+            <path d="M85 48 Q80 35 88 24" stroke="#94A3B8" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M110 44 Q105 30 113 18" stroke="#94A3B8" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M135 48 Q130 35 138 24" stroke="#94A3B8" stroke-width="3" fill="none" stroke-linecap="round"/>
+          </svg>
+        `,
+        miniQuiz: [
+          {
+            q: "Sugar, honey, and candy taste ____.",
+            options: ["Bitter", "Sweet", "Salty", "Sour"],
+            answer: 1,
+            explanation: "Gula, madu, dan permen rasanya manis (Sweet)."
+          },
+          {
+            q: "A: 'How does the lemon taste?' — B: 'It ____ sour.'",
+            options: ["taste", "tasting", "tastes", "tasted"],
+            answer: 2,
+            explanation: "Untuk subjek 'It' dalam Simple Present Tense, kata kerja ditambah -s menjadi 'tastes'."
+          },
+          {
+            q: "What is the Indonesian meaning of 'Savory'?",
+            options: ["Hambar", "Pahit", "Gurih", "Asam"],
+            answer: 2,
+            explanation: "'Savory' berarti gurih."
+          }
+        ]
+      },
+      {
+        id: 2,
+        code: "Unit 2",
+        title: "How Much Is It?",
+        topic: "Numbers (1,000 – 100,000) and Prices",
+        badgeColor: "bg-amber-100 text-amber-800 border-amber-200",
+        accentBg: "from-amber-50 to-yellow-50",
+        objectives: [
+          "Read and write Indonesian Rupiah prices from 1,000 to 100,000 in English.",
+          "Ask about the price of items using 'How much is...?' and 'How much are...?'.",
+          "Understand vocabulary related to shopping: expensive, cheap, buy, sell."
+        ],
+        explanationID: "Di Unit 2, kita belajar menyebutkan angka ribuan hingga seratus ribu untuk harga barang dalam Rupiah. Kata kuncinya adalah 'Thousand' (ribu) dan 'Hundred' (ratus). Contoh: Rp 15.000 = Fifteen thousand rupiahs.",
+        vocabulary: [
+          { en: "Price", id: "Harga", emoji: "🏷️", sample: "What is the price of this book?" },
+          { en: "Money", id: "Uang", emoji: "💵", sample: "I have twenty thousand rupiahs." },
+          { en: "Thousand", id: "Ribu (1,000)", emoji: "🔢", sample: "One thousand = 1,000." },
+          { en: "Rupiah", id: "Mata uang Rupiah", emoji: "🇮🇩", sample: "It is five thousand rupiahs." },
+          { en: "Expensive", id: "Mahal", emoji: "💎", sample: "That big bag is expensive." },
+          { en: "Cheap", id: "Murah", emoji: "🏷️", sample: "The pencil is very cheap." },
+          { en: "Buy", id: "Membeli", emoji: "🛍️", sample: "I want to buy a glass of orange juice." },
+          { en: "Sell", id: "Menjual", emoji: "🏪", sample: "Mrs. Siti sells fried bananas." }
+        ],
+        examples: [
+          { en: "How much is a bowl of bakso? It is ten thousand rupiahs.", id: "Berapa harga semangkuk bakso? Harganya sepuluh ribu rupiah." },
+          { en: "A bottle of mineral water is three thousand five hundred rupiahs (Rp 3,500).", id: "Sebotol air mineral harganya tiga ribu lima ratus rupiah." },
+          { en: "The school bag is eighty-five thousand rupiahs (Rp 85,000).", id: "Tas sekolah itu harganya delapan puluh lima ribu rupiah." }
+        ],
+        dialogue: [
+          { speaker: "Kak Nabila", text: "Excuse me, Sir. How much is a plate of fried rice?", trans: "Permisi, Pak. Berapa harga sepiring nasi goreng?" },
+          { speaker: "Seller", text: "It is fifteen thousand rupiahs.", trans: "Harganya lima belas ribu rupiah." },
+          { speaker: "Kak Nabila", text: "And how much is a glass of iced tea?", trans: "Dan berapa harga segelas es teh?" },
+          { speaker: "Seller", text: "It is four thousand rupiahs. So, total is nineteen thousand rupiahs.", trans: "Harganya empat ribu rupiah. Jadi totalnya sembilan belas ribu rupiah." }
+        ],
+        notes: [
+          "1,000 = One thousand | 5,000 = Five thousand | 10,000 = Ten thousand.",
+          "25,000 = Twenty-five thousand | 50,000 = Fifty thousand | 100,000 = One hundred thousand.",
+          "Gunakan 'How much is...' untuk 1 benda, dan 'How much are...' untuk benda jamak (lebih dari satu)."
+        ],
+        illustration: `
+          <svg viewBox="0 0 220 160" class="w-48 h-36 mx-auto animate-float">
+            <rect x="42" y="42" width="110" height="62" rx="12" fill="#86EFAC" stroke="#16A34A" stroke-width="3"/>
+            <circle cx="97" cy="73" r="18" fill="#DCFCE7" stroke="#16A34A" stroke-width="2.5"/>
+            <text x="97" y="78" text-anchor="middle" font-size="13" font-weight="bold" fill="#15803D">Rp</text>
+            <circle cx="158" cy="102" r="24" fill="#FDE047" stroke="#CA8A04" stroke-width="3"/>
+            <text x="158" y="107" text-anchor="middle" font-size="13" font-weight="bold" fill="#854D0E">10K</text>
+            <path d="M140 30 L176 30 L186 45 L176 60 L140 60 Z" fill="#38BDF8" stroke="#0284C7" stroke-width="2.5"/>
+            <circle cx="148" cy="45" r="3.5" fill="#FFFFFF"/>
+          </svg>
+        `,
+        miniQuiz: [
+          {
+            q: "How do you say 'Rp 25.000' in English?",
+            options: ["Twenty-five hundred rupiahs", "Twenty-five thousand rupiahs", "Two hundred five thousand rupiahs", "Fifty-two thousand rupiahs"],
+            answer: 1,
+            explanation: "25.000 dalam bahasa Inggris adalah 'Twenty-five thousand rupiahs'."
+          },
+          {
+            q: "A: '____ is a kilo of apples?' — B: 'It is thirty thousand rupiahs.'",
+            options: ["How many", "How old", "How much", "How long"],
+            answer: 2,
+            explanation: "Untuk menanyakan harga, kita menggunakan 'How much'."
+          },
+          {
+            q: "The opposite (lawan kata) of 'Expensive' is ____.",
+            options: ["Buy", "Sell", "Cheap", "Price"],
+            answer: 2,
+            explanation: "Lawan kata 'Expensive' (mahal) adalah 'Cheap' (murah)."
+          }
+        ]
+      },
+      {
+        id: 3,
+        code: "Unit 3",
+        title: "I Have Got a Headache",
+        topic: "Health Problems",
+        badgeColor: "bg-sky-100 text-sky-700 border-sky-200",
+        accentBg: "from-sky-50 to-indigo-50",
+        objectives: [
+          "Name 10 common health problems and conditions in English.",
+          "Ask someone about their health condition ('What is wrong with you?').",
+          "Express personal health problems using 'I have got...' or 'He/She has got...'."
+        ],
+        explanationID: "Di Unit 3, kita belajar kosakata tentang gangguan kesehatan (health problems). Akhiran '-ache' dibaca /eik/ artinya rasa sakit/nyeri (contoh: headache = sakit kepala, toothache = sakit gigi). Untuk menanyakan kondisi teman yang sakit, gunakan: 'What is wrong with you?' atau 'What is the matter?'",
+        vocabulary: [
+          { en: "Headache", id: "Sakit kepala", emoji: "🤕", sample: "I have got a headache." },
+          { en: "Stomachache", id: "Sakit perut", emoji: "🤢", sample: "Budi has got a stomachache." },
+          { en: "Toothache", id: "Sakit gigi", emoji: "🦷", sample: "She has got a toothache." },
+          { en: "Earache", id: "Sakit telinga", emoji: "👂", sample: "Doni has got an earache." },
+          { en: "Fever", id: "Demam", emoji: "🤒", sample: "My body is hot. I have a fever." },
+          { en: "Cough", id: "Batuk", emoji: "😷", sample: "Drink warm water for your cough." },
+          { en: "Cold", id: "Pilek / Masuk angin", emoji: "🤧", sample: "I have got a cold and runny nose." },
+          { en: "Sore throat", id: "Sakit tenggorokan", emoji: "🧣", sample: "He cannot shout because of a sore throat." },
+          { en: "Sick", id: "Sakit", emoji: "🏥", sample: "Nabila is sick today." },
+          { en: "Healthy", id: "Sehat", emoji: "💪", sample: "Eat vegetables to stay healthy!" }
+        ],
+        examples: [
+          { en: "What is wrong with you? I have got a headache.", id: "Ada apa denganmu? Aku sakit kepala." },
+          { en: "She has got a toothache because she ate too many candies.", id: "Dia sakit gigi karena makan terlalu banyak permen." },
+          { en: "Get well soon!", id: "Semoga lekas sembuh!" }
+        ],
+        dialogue: [
+          { speaker: "Teacher", text: "You look pale, Kak Nabila. What is wrong with you?", trans: "Kamu terlihat pucat, Kak Nabila. Ada apa denganmu?" },
+          { speaker: "Kak Nabila", text: "I have got a stomachache, Miss.", trans: "Saya sakit perut, Bu." },
+          { speaker: "Teacher", text: "Let's go to the school health unit (UKS) and take a rest.", trans: "Ayo kita ke UKS dan beristirahat." },
+          { speaker: "Kak Nabila", text: "Thank you, Miss.", trans: "Terima kasih, Bu." }
+        ],
+        notes: [
+          "Gunakan 'I / You / We / They + have got' -> 'I have got a fever.'",
+          "Gunakan 'He / She / Budi + has got' -> 'She has got a cough.'",
+          "Ungkapan mendoakan teman yang sakit: 'Get well soon!' (Semoga cepat sembuh!)."
+        ],
+        illustration: `
+          <svg viewBox="0 0 220 160" class="w-48 h-36 mx-auto animate-float">
+            <circle cx="110" cy="84" r="46" fill="#FDE68A" stroke="#D97706" stroke-width="3"/>
+            <path d="M68 66 Q110 42 152 66" fill="#E0F2FE" stroke="#0284C7" stroke-width="4"/>
+            <circle cx="94" cy="82" r="4" fill="#1E293B"/>
+            <circle cx="126" cy="82" r="4" fill="#1E293B"/>
+            <path d="M96 104 Q110 95 124 104" stroke="#1E293B" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <rect x="148" y="45" width="12" height="58" rx="6" fill="#FFFFFF" stroke="#EF4444" stroke-width="2.5"/>
+            <circle cx="154" cy="95" r="8" fill="#EF4444"/>
+            <line x1="154" y1="62" x2="154" y2="95" stroke="#EF4444" stroke-width="4"/>
+          </svg>
+        `,
+        miniQuiz: [
+          {
+            q: "Rina eats too much spicy food. Now she has got a ____.",
+            options: ["Earache", "Stomachache", "Toothache", "Headache"],
+            answer: 1,
+            explanation: "Makan terlalu pedas menyebabkan sakit perut (Stomachache)."
+          },
+          {
+            q: "Siti ____ got a fever and a cold.",
+            options: ["have", "has", "is", "are"],
+            answer: 1,
+            explanation: "Siti adalah kata ganti 'She', sehingga menggunakan 'has got'."
+          },
+          {
+            q: "When your friend is sick, you say: '____'",
+            options: ["Happy birthday!", "Congratulations!", "Get well soon!", "You are welcome!"],
+            answer: 2,
+            explanation: "'Get well soon!' digunakan untuk mendoakan orang yang sakit agar lekas sembuh."
+          }
+        ]
+      },
+      {
+        id: 4,
+        code: "Unit 4",
+        title: "My Daily Routines",
+        topic: "Daily Activities, Time & Simple Present Tense",
+        badgeColor: "bg-emerald-100 text-emerald-700 border-emerald-200",
+        accentBg: "from-emerald-50 to-teal-50",
+        objectives: [
+          "Describe daily activities from morning until night in English.",
+          "Use Simple Present Tense correctly (I/You + Verb 1 vs He/She + Verb 1 + s/es).",
+          "Tell the time using 'o'clock' and time expressions (in the morning, at night)."
+        ],
+        explanationID: "Di Unit 4, kita belajar menceritakan kegiatan sehari-hari (Daily Routines) menggunakan Simple Present Tense. Perhatikan perbedaannya: jika subjeknya I / You / We / They, kata kerjanya tetap (Verb 1). Jika subjeknya He / She / Nama Orang (1 orang), kata kerjanya ditambah -s atau -es!",
+        vocabulary: [
+          { en: "Wake up", id: "Bangun tidur (membuka mata)", emoji: "⏰", sample: "I wake up at five o'clock." },
+          { en: "Get up", id: "Bangun dari tempat tidur", emoji: "🛏️", sample: "She gets up early." },
+          { en: "Take a bath", id: "Mandi", emoji: "🛁", sample: "I take a bath every morning." },
+          { en: "Brush my teeth", id: "Menggosok gigi", emoji: "🪥", sample: "Don't forget to brush your teeth." },
+          { en: "Have breakfast", id: "Sarapan pagi", emoji: "🍳", sample: "We have breakfast at 6 o'clock." },
+          { en: "Go to school", id: "Pergi ke sekolah", emoji: "🏫", sample: "She goes to school at 06.30." },
+          { en: "Study", id: "Belajar", emoji: "📖", sample: "Kak Nabila studies English." },
+          { en: "Have lunch", id: "Makan siang", emoji: "🍱", sample: "I have lunch in the afternoon." },
+          { en: "Play", id: "Bermain", emoji: "⚽", sample: "They play football in the afternoon." },
+          { en: "Go home", id: "Pulang ke rumah", emoji: "🏠", sample: "He goes home at 1 o'clock." },
+          { en: "Have dinner", id: "Makan malam", emoji: "🍽️", sample: "My family has dinner together." },
+          { en: "Go to bed / Sleep", id: "Pergi tidur / Tidur", emoji: "😴", sample: "I go to bed at nine o'clock at night." }
+        ],
+        examples: [
+          { en: "I wake up at five o'clock in the morning.", id: "Aku bangun tidur pukul lima tepat di pagi hari." },
+          { en: "She goes to school every morning.", id: "Dia (perempuan) pergi ke sekolah setiap pagi." },
+          { en: "He watches TV in the evening and sleeps at night.", id: "Dia (laki-laki) menonton TV di sore/malam hari dan tidur pada malam hari." }
+        ],
+        dialogue: [
+          { speaker: "Alya", text: "What time do you wake up, Kak Nabila?", trans: "Jam berapa kamu bangun tidur, Kak Nabila?" },
+          { speaker: "Kak Nabila", text: "I wake up at five o'clock in the morning.", trans: "Aku bangun jam lima tepat di pagi hari." },
+          { speaker: "Alya", text: "What do you do after taking a bath?", trans: "Apa yang kamu lakukan setelah mandi?" },
+          { speaker: "Kak Nabila", text: "I have breakfast and go to school at six o'clock.", trans: "Aku sarapan dan pergi ke sekolah pukul enam tepat." }
+        ],
+        notes: [
+          "RUMUS PENTING: I / You / We / They + Verb 1 (go, study, wake up, have).",
+          "RUMUS PENTING: He / She / Nabila + Verb 1 + s/es (goes, studies, wakes up, has).",
+          "Keterangan Waktu: In the morning (pagi), In the afternoon (siang/sore), In the evening (petang/malam), At night (malam hari - khusus 'night' pakai 'at'!)."
+        ],
+        illustration: `
+          <svg viewBox="0 0 220 160" class="w-48 h-36 mx-auto animate-float">
+            <circle cx="110" cy="80" r="52" fill="#FFFFFF" stroke="#0EA5E9" stroke-width="5"/>
+            <circle cx="110" cy="80" r="44" fill="#F0F9FF"/>
+            <line x1="110" y1="80" x2="110" y2="48" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/>
+            <line x1="110" y1="80" x2="136" y2="80" stroke="#EF4444" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="110" cy="80" r="4.5" fill="#0284C7"/>
+            <circle cx="44" cy="40" r="16" fill="#FDE047" stroke="#EAB308" stroke-width="2.5"/>
+            <path d="M174 30 A14 14 0 1 0 188 46 A11 11 0 1 1 174 30 Z" fill="#818CF8"/>
+          </svg>
+        `,
+        miniQuiz: [
+          {
+            q: "Kak Nabila ____ to school at six o'clock every morning.",
+            options: ["go", "goes", "going", "went"],
+            answer: 1,
+            explanation: "Kak Nabila = She (orang ketiga tunggal), sehingga 'go' menjadi 'goes'."
+          },
+          {
+            q: "I sleep at nine o'clock ____ night.",
+            options: ["in", "on", "at", "to"],
+            answer: 2,
+            explanation: "Untuk kata 'night', preposisi waktu yang benar adalah 'at night'."
+          },
+          {
+            q: "You ____ your teeth twice a day.",
+            options: ["brushes", "brushing", "brush", "brushed"],
+            answer: 2,
+            explanation: "Untuk subjek 'You', kata kerja tetap bentuk dasar (Verb 1): 'brush'."
+          }
+        ]
+      },
+      {
+        id: 5,
+        code: "Unit 5",
+        title: "What a Nice Dress!",
+        topic: "Clothes, Colors & Giving Compliments",
+        badgeColor: "bg-purple-100 text-purple-700 border-purple-200",
+        accentBg: "from-purple-50 to-pink-50",
+        objectives: [
+          "Identify 13 clothing items and 10 colors in English.",
+          "Describe what someone is wearing using 'Color + Clothing' order.",
+          "Give polite compliments ('What a nice dress!') and respond with 'Thank you.'"
+        ],
+        explanationID: "Di Unit 5, kita belajar nama-nama pakaian (clothes), warna (colors), dan cara memuji penampilan orang lain. Ingat aturan bahasa Inggris: sebutkan WARNA dulu baru PAKAIANNYA! Contoh: 'a red dress' (bukan 'a dress red').",
+        vocabulary: [
+          { en: "Dress", id: "Gaun / Terusan", emoji: "👗", sample: "She is wearing a pink dress." },
+          { en: "Shirt", id: "Kemeja", emoji: "👔", sample: "Father wears a white shirt." },
+          { en: "T-shirt", id: "Kaos oblong", emoji: "👕", sample: "He is wearing a blue T-shirt." },
+          { en: "Trousers", id: "Celana panjang", emoji: "👖", sample: "Boys wear black trousers." },
+          { en: "Shorts", id: "Celana pendek", emoji: "🩳", sample: "I wear green shorts at home." },
+          { en: "Skirt", id: "Rok", emoji: "🩰", sample: "Nabila wears a red skirt." },
+          { en: "Jacket & Sweater", id: "Jaket & Baju hangat", emoji: "🧥", sample: "Wear a yellow jacket when it's cold." },
+          { en: "Uniform", id: "Seragam sekolah", emoji: "🎒", sample: "We wear our school uniform on Monday." },
+          { en: "Shoes & Socks", id: "Sepatu & Kaos kaki", emoji: "👟", sample: "Black shoes and white socks." },
+          { en: "Hat & Sandals", id: "Topi & Sandal", emoji: "👒", sample: "A brown hat and orange sandals." }
+        ],
+        colorsList: [
+          { en: "Red", id: "Merah", hex: "#EF4444" },
+          { en: "Blue", id: "Biru", hex: "#3B82F6" },
+          { en: "Yellow", id: "Kuning", hex: "#FACC15" },
+          { en: "Green", id: "Hijau", hex: "#22C55E" },
+          { en: "Black", id: "Hitam", hex: "#1E293B" },
+          { en: "White", id: "Putih", hex: "#F8FAFC" },
+          { en: "Pink", id: "Merah muda", hex: "#F472B6" },
+          { en: "Purple", id: "Ungu", hex: "#A855F7" },
+          { en: "Brown", id: "Cokelat", hex: "#92400E" },
+          { en: "Orange", id: "Jingga / Oranye", hex: "#F97316" }
+        ],
+        examples: [
+          { en: "She is wearing a red dress.", id: "Dia sedang memakai gaun berwarna merah." },
+          { en: "What a nice dress! — Thank you.", id: "Betapa bagusnya gaun itu! — Terima kasih." },
+          { en: "Rafi is wearing a white uniform and black shoes.", id: "Rafi sedang memakai seragam putih dan sepatu hitam." }
+        ],
+        dialogue: [
+          { speaker: "Dina", text: "Hi, Kak Nabila! You look so pretty today. What a nice purple dress!", trans: "Hai, Kak Nabila! Kamu terlihat cantik hari ini. Bagus sekali gaun ungunya!" },
+          { speaker: "Kak Nabila", text: "Thank you, Dina! My mother bought it for me yesterday.", trans: "Terima kasih, Dina! Ibuku membelikannya untukku kemarin." },
+          { speaker: "Dina", text: "Your white shoes match your dress too!", trans: "Sepatu putihmu juga cocok dengan gaunmu!" },
+          { speaker: "Kak Nabila", text: "Thanks a lot!", trans: "Terima kasih banyak!" }
+        ],
+        notes: [
+          "Urutan kata: [a/an] + [Warna] + [Nama Pakaian]. Contoh: 'a yellow hat', 'an orange T-shirt'.",
+          "Untuk benda berpasangan (trousers, shorts, shoes, socks, sandals), jangan pakai 'a'. Contoh: 'blue shoes'.",
+          "Memberi pujian: 'What a nice + [nama benda]!' -> Dijawab: 'Thank you.'"
+        ],
+        illustration: `
+          <svg viewBox="0 0 220 160" class="w-48 h-36 mx-auto animate-float">
+            <path d="M88 32 L100 44 L120 44 L132 32 L146 46 L134 62 L148 128 L72 128 L86 62 L74 46 Z" fill="#F472B6" stroke="#DB2777" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M84 74 L136 74" stroke="#FDE047" stroke-width="5"/>
+            <circle cx="110" cy="74" r="5" fill="#FFFFFF"/>
+            <path d="M36 58 L54 46 L66 56 L66 104 L42 104 L42 70 L32 76 Z" fill="#38BDF8" stroke="#0284C7" stroke-width="2.5" stroke-linejoin="round"/>
+            <ellipse cx="174" cy="112" rx="18" ry="8" fill="#FACC15" stroke="#CA8A04" stroke-width="2.5"/>
+            <path d="M162 110 Q174 92 186 110" fill="#FDE047" stroke="#CA8A04" stroke-width="2.5"/>
+          </svg>
+        `,
+        miniQuiz: [
+          {
+            q: "Translate into English: 'Dia memakai sebuah topi biru.'",
+            options: ["She is wearing a hat blue.", "She is wearing a blue hat.", "She wearing blue a hat.", "She is wear a blue hat."],
+            answer: 1,
+            explanation: "Warna disebutkan sebelum kata benda: 'a blue hat'."
+          },
+          {
+            q: "A: 'What a nice jacket!' — B: '____'",
+            options: ["I am sorry.", "You are welcome.", "Thank you!", "Good night."],
+            answer: 2,
+            explanation: "Ketika menerima pujian ('What a nice jacket!'), jawaban yang sopan adalah 'Thank you!'."
+          },
+          {
+            q: "We wear black ____ and white socks to school.",
+            options: ["shirt", "hat", "shoes", "dress"],
+            answer: 2,
+            explanation: "Pasangan dari kaos kaki putih (white socks) ke sekolah adalah sepatu hitam (black shoes)."
+          }
+        ]
+      }
+    ];
+
+    // 45-Minute Structured Learning Plan
+    const LESSON_STEPS = [
+      { id: 1, title: "Opening & Introduction", mins: 5, desc: "Greet Kak Nabila, review SAS 1 goals & warm up!", unitJump: 1 },
+      { id: 2, title: "Unit 1 & Unit 2", mins: 10, desc: "Food Tastes (Bakso!) & Rupiah Prices (1,000–100,000).", unitJump: 1 },
+      { id: 3, title: "Unit 3 & Unit 4", mins: 10, desc: "Health Problems & Daily Routines (Simple Present).", unitJump: 3 },
+      { id: 4, title: "Unit 5: Clothes & Colors", mins: 5, desc: "Describing outfits & giving compliments.", unitJump: 5 },
+      { id: 5, title: "Interactive Review Quiz", mins: 5, desc: "Complete the mini quizzes in each unit card.", unitJump: 1 },
+      { id: 6, title: "Test Prep & Instructions", mins: 10, desc: "Review rules & start the 35-question SAS Test!", unitJump: null }
+    ];
+
+    // =========================================================================
+    // 2. 35-QUESTION SAS SEMESTER 1 ASSESSMENT DATA
+    // =========================================================================
+    // Scoring Breakdown:
+    // Section A: 25 MC x 2 pts = 50 pts
+    // Section B: 5 Short Answer x 3 pts = 15 pts
+    // Section C: 5 Essay x 7 pts = 35 pts
+    // Total = 100 pts
+    const ASSESSMENT_QUESTIONS = [
+      // --- SECTION A: MULTIPLE CHOICE (25 QUESTIONS: 5 PER UNIT) ---
+      // Unit 1 (Q1 - Q5)
+      {
+        id: "Q1", section: "A", unit: 1, points: 2,
+        question: "Mother puts chili and pepper into the soup. The soup tastes very ____.",
+        options: ["Sweet", "Spicy", "Sour", "Bitter"],
+        correctIndex: 1,
+        explanation: "Cabai (chili) dan merica membuat sup terasa pedas (Spicy)."
+      },
+      {
+        id: "Q2", section: "A", unit: 1, points: 2,
+        question: "A: 'How does the honey taste?' — B: '____'",
+        options: ["It taste sweet.", "It tastes sweet.", "It is taste sweet.", "They taste sweet."],
+        correctIndex: 1,
+        explanation: "Subjek tunggal 'It' diikuti kata kerja berakhiran -s: 'It tastes sweet.'"
+      },
+      {
+        id: "Q3", section: "A", unit: 1, points: 2,
+        question: "The Indonesian meaning of 'Tasteless' is ____.",
+        options: ["Lezat", "Gurih", "Hambar", "Asin"],
+        correctIndex: 2,
+        explanation: "'Tasteless' berarti tidak berasa atau hambar."
+      },
+      {
+        id: "Q4", section: "A", unit: 1, points: 2,
+        question: "Unripe mangoes and limes usually taste ____.",
+        options: ["Sour", "Salty", "Sweet", "Savory"],
+        correctIndex: 0,
+        explanation: "Mangga muda dan jeruk nipis rasanya asam (Sour)."
+      },
+      {
+        id: "Q5", section: "A", unit: 1, points: 2,
+        question: "Read the text: 'Nabila loves eating chicken satay. The peanut sauce is sweet and savory. It is really delicious!' — How does the peanut sauce taste?",
+        options: ["Bitter and sour", "Sweet and savory", "Salty and tasteless", "Spicy and bitter"],
+        correctIndex: 1,
+        explanation: "Berdasarkan teks: 'The peanut sauce is sweet and savory.'"
+      },
+
+      // Unit 2 (Q6 - Q10)
+      {
+        id: "Q6", section: "A", unit: 2, points: 2,
+        question: "A bowl of meatballs is Rp 12.000. How do you say '12.000' in English?",
+        options: ["Twelve hundred", "Twenty thousand", "Twelve thousand", "Two thousand"],
+        correctIndex: 2,
+        explanation: "12.000 dalam bahasa Inggris adalah 'Twelve thousand'."
+      },
+      {
+        id: "Q7", section: "A", unit: 2, points: 2,
+        question: "Buyer: '____ is a glass of avocado juice?' — Seller: 'It is eight thousand rupiahs.'",
+        options: ["How many", "How much", "What color", "What time"],
+        correctIndex: 1,
+        explanation: "Menanyakan harga menggunakan 'How much'."
+      },
+      {
+        id: "Q8", section: "A", unit: 2, points: 2,
+        question: "A new bicycle costs Rp 950.000, while an eraser costs Rp 2.000. The eraser is ____.",
+        options: ["Expensive", "Cheap", "Heavy", "Delicious"],
+        correctIndex: 1,
+        explanation: "Penghapus seharga Rp 2.000 tergolong murah (Cheap)."
+      },
+      {
+        id: "Q9", section: "A", unit: 2, points: 2,
+        question: "'Seventy-five thousand rupiahs' written in numbers is ____.",
+        options: ["Rp 57.000", "Rp 75.000", "Rp 7.500", "Rp 750.000"],
+        correctIndex: 1,
+        explanation: "Seventy-five thousand = 75.000."
+      },
+      {
+        id: "Q10", section: "A", unit: 2, points: 2,
+        question: "Nabila buys a notebook for Rp 6.000 and a pen for Rp 4.000. How much money does she pay in total?",
+        options: ["Eight thousand rupiahs", "Nine thousand rupiahs", "Ten thousand rupiahs", "Eleven thousand rupiahs"],
+        correctIndex: 2,
+        explanation: "Rp 6.000 + Rp 4.000 = Rp 10.000 (Ten thousand rupiahs)."
+      },
+
+      // Unit 3 (Q11 - Q15)
+      {
+        id: "Q11", section: "A", unit: 3, points: 2,
+        question: "Budi ate too many chocolates and didn't brush his teeth. Now he has got a ____.",
+        options: ["Headache", "Toothache", "Earache", "Backache"],
+        correctIndex: 1,
+        explanation: "Terlalu banyak makan cokelat dan tidak gosok gigi menyebabkan sakit gigi (Toothache)."
+      },
+      {
+        id: "Q12", section: "A", unit: 3, points: 2,
+        question: "Doctor: '____' — Patient: 'I have got a fever and a sore throat.'",
+        options: ["How much is it?", "What is wrong with you?", "What time do you sleep?", "How does it taste?"],
+        correctIndex: 1,
+        explanation: "Dokter menanyakan keluhan sakit dengan 'What is wrong with you?'"
+      },
+      {
+        id: "Q13", section: "A", unit: 3, points: 2,
+        question: "My little brother ____ got a cold. He is sneezing.",
+        options: ["have", "has", "are", "were"],
+        correctIndex: 1,
+        explanation: "My little brother = He, menggunakan 'has got'."
+      },
+      {
+        id: "Q14", section: "A", unit: 3, points: 2,
+        question: "What is the Indonesian meaning of 'Sore throat'?",
+        options: ["Sakit telinga", "Sakit perut", "Sakit tenggorokan", "Demam tinggi"],
+        correctIndex: 2,
+        explanation: "'Sore throat' artinya sakit tenggorokan."
+      },
+      {
+        id: "Q15", section: "A", unit: 3, points: 2,
+        question: "We should eat nutritious food, drink enough water, and exercise to keep our body ____.",
+        options: ["Sick", "Healthy", "Sour", "Expensive"],
+        correctIndex: 1,
+        explanation: "Makan bergizi dan olahraga menjaga tubuh tetap sehat (Healthy)."
+      },
+
+      // Unit 4 (Q16 - Q20)
+      {
+        id: "Q16", section: "A", unit: 4, points: 2,
+        question: "Every morning, Kak Nabila ____ up at five o'clock.",
+        options: ["wake", "wakes", "waking", "woke"],
+        correctIndex: 1,
+        explanation: "Kak Nabila (She) dalam Simple Present Tense menggunakan Verb 1 + s: 'wakes'."
+      },
+      {
+        id: "Q17", section: "A", unit: 4, points: 2,
+        question: "I always ____ my teeth after having breakfast.",
+        options: ["brushes", "brush", "brushing", "brushed"],
+        correctIndex: 1,
+        explanation: "Subjek 'I' diikuti Verb 1 tanpa tambahan -s/-es: 'brush'."
+      },
+      {
+        id: "Q18", section: "A", unit: 4, points: 2,
+        question: "Riko and his friends play football in the field ____ the afternoon.",
+        options: ["at", "on", "in", "to"],
+        correctIndex: 2,
+        explanation: "Preposisi yang tepat untuk 'the afternoon' adalah 'in' ('in the afternoon')."
+      },
+      {
+        id: "Q19", section: "A", unit: 4, points: 2,
+        question: "She ____ to school at half past six every day.",
+        options: ["go", "goes", "going", "gone"],
+        correctIndex: 1,
+        explanation: "Subjek 'She' + 'go' menjadi 'goes'."
+      },
+      {
+        id: "Q20", section: "A", unit: 4, points: 2,
+        question: "Read the text: 'After school, Nabila goes home at 1 o'clock. She has lunch and takes a nap. In the evening, she studies English.' — When does Nabila study English?",
+        options: ["In the morning", "At 1 o'clock", "In the evening", "At midnight"],
+        correctIndex: 2,
+        explanation: "Tertulis jelas pada kalimat terakhir: 'In the evening, she studies English.'"
+      },
+
+      // Unit 5 (Q21 - Q25)
+      {
+        id: "Q21", section: "A", unit: 5, points: 2,
+        question: "Look at Putri! She is wearing ____.",
+        options: ["a dress yellow", "a yellow dress", "yellow a dress", "dress a yellow"],
+        correctIndex: 1,
+        explanation: "Urutan frasa benda bahasa Inggris: article (a) + color (yellow) + noun (dress)."
+      },
+      {
+        id: "Q22", section: "A", unit: 5, points: 2,
+        question: "Alya: 'What a nice pink skirt!' — Nabila: '____'",
+        options: ["Never mind.", "Thank you, Alya!", "I don't know.", "See you tomorrow."],
+        correctIndex: 1,
+        explanation: "Ucapan terima kasih ('Thank you') digunakan untuk membalas pujian."
+      },
+      {
+        id: "Q23", section: "A", unit: 5, points: 2,
+        question: "On Mondays, elementary school students in Indonesia wear a white shirt and red ____ (rok / celana).",
+        options: ["jacket", "sweater", "uniform", "sandals"],
+        correctIndex: 2,
+        explanation: "Pakaian seragam sekolah disebut 'uniform'."
+      },
+      {
+        id: "Q24", section: "A", unit: 5, points: 2,
+        question: "When the weather is very cold and rainy, Fahmi wears a thick ____.",
+        options: ["shorts", "sweater", "sandals", "T-shirt"],
+        correctIndex: 1,
+        explanation: "Saat cuaca dingin, kita memakai baju hangat (sweater)."
+      },
+      {
+        id: "Q25", section: "A", unit: 5, points: 2,
+        question: "What color do you get when you mix red and white?",
+        options: ["Purple", "Orange", "Pink", "Brown"],
+        correctIndex: 2,
+        explanation: "Campuran warna merah (red) dan putih (white) menghasilkan merah muda (Pink)."
+      },
+
+      // --- SECTION B: SHORT ANSWER (5 QUESTIONS: 1 PER UNIT, 3 PTS EACH = 15 PTS) ---
+      {
+        id: "Q26", section: "B", unit: 1, points: 3,
+        question: "Write the English word for 'Pahit' (taste of black coffee or medicine):",
+        hint: "One English adjective (contoh: Sweet).",
+        acceptedAnswers: ["bitter", "it tastes bitter", "bitter taste"],
+        displayAnswer: "Bitter"
+      },
+      {
+        id: "Q27", section: "B", unit: 2, points: 3,
+        question: "Write the price in English words: Rp 50.000 = ____ rupiahs.",
+        hint: "Tulis dalam huruf bahasa Inggris (contoh: ten thousand).",
+        acceptedAnswers: ["fifty thousand", "fifty-thousand", "fifty thousand rupiahs", "fifty-thousand rupiahs"],
+        displayAnswer: "Fifty thousand"
+      },
+      {
+        id: "Q28", section: "B", unit: 3, points: 3,
+        question: "Complete the sentence: 'My head hurts. I have got a ____.'",
+        hint: "Satu kata bahasa Inggris untuk sakit kepala.",
+        acceptedAnswers: ["headache", "a headache"],
+        displayAnswer: "Headache"
+      },
+      {
+        id: "Q29", section: "B", unit: 4, points: 3,
+        question: "Complete with the correct verb: 'She ____ (have) breakfast at six o'clock every morning.'",
+        hint: "Ingat perubahan kata kerja 'have' untuk subjek 'She'!",
+        acceptedAnswers: ["has", "she has"],
+        displayAnswer: "Has"
+      },
+      {
+        id: "Q30", section: "B", unit: 5, points: 3,
+        question: "Translate into English: 'sepatu hitam' = ____.",
+        hint: "Ingat urutan: Warna + Pakaian.",
+        acceptedAnswers: ["black shoes", "a pair of black shoes"],
+        displayAnswer: "Black shoes"
+      },
+
+      // --- SECTION C: ESSAY (5 QUESTIONS: 1 PER UNIT, 7 PTS EACH = 35 PTS) ---
+      {
+        id: "Q31", section: "C", unit: 1, points: 7,
+        question: "Write 2–3 sentences describing your favorite food and favorite drink, including how they taste! (Tuliskan 2–3 kalimat tentang makanan dan minuman favoritmu beserta rasanya!)",
+        studentTip: "Contoh pola: My favorite food is bakso. It is savory and spicy. My favorite drink is iced tea. It tastes sweet.",
+        rubric: "7 pts: Mentions both favorite food & drink with accurate taste adjectives and correct grammar. 4-5 pts: Mentions food/drink with minor spelling/grammar errors. 1-3 pts: Incomplete sentence.",
+        sampleAnswer: "My favorite food is fried chicken. It is savory and delicious. My favorite drink is orange juice. It tastes sweet and fresh."
+      },
+      {
+        id: "Q32", section: "C", unit: 2, points: 7,
+        question: "Imagine you are buying 2 items at the school canteen. Write a short dialogue (4 lines) asking and answering about their prices in Rupiah!",
+        studentTip: "Gunakan kalimat: 'How much is...?' dan 'It is ... thousand rupiahs.'",
+        rubric: "7 pts: Clear 4-line buyer/seller dialogue using 'How much is...?' and accurate Rupiah numbers in English. 4-5 pts: Good dialogue with minor number/grammar errors. 1-3 pts: Very brief.",
+        sampleAnswer: "Nabila: Excuse me, how much is a bowl of bakso?\nSeller: It is ten thousand rupiahs.\nNabila: How much is a bottle of water?\nSeller: It is three thousand rupiahs."
+      },
+      {
+        id: "Q33", section: "C", unit: 3, points: 7,
+        question: "Your friend Dina looks sick at school. Write 2–3 sentences asking what is wrong, stating her health problem, and giving kind advice!",
+        studentTip: "Gunakan: 'What is wrong with you?', 'She has got a...', dan 'Get well soon!'",
+        rubric: "7 pts: Includes question about health, correct 'has got + illness' sentence, and caring response. 4-5 pts: Uses health vocabulary with minor grammar slips. 1-3 pts: Incomplete.",
+        sampleAnswer: "What is wrong with you, Dina? Dina has got a fever and a headache. You should rest at the UKS. Get well soon!"
+      },
+      {
+        id: "Q34", section: "C", unit: 4, points: 7,
+        question: "Write a short paragraph (4–5 sentences) about your daily routines from morning until night using time expressions!",
+        studentTip: "Gunakan kata kerja seperti wake up, take a bath, go to school, study, go to bed, serta in the morning / at night.",
+        rubric: "7 pts: 4-5 coherent sentences in Simple Present Tense with accurate time expressions (o'clock, in the morning, at night). 4-5 pts: 2-3 sentences or minor tense errors. 1-3 pts: Fragmented.",
+        sampleAnswer: "I wake up at five o'clock in the morning. Then I take a bath and have breakfast. I go to school at six o'clock. In the afternoon, I do my homework. I go to bed at nine o'clock at night."
+      },
+      {
+        id: "Q35", section: "C", unit: 5, points: 7,
+        question: "Describe what you or your friend are wearing today (at least 3 clothing items with colors) and write a compliment!",
+        studentTip: "Gunakan pola: 'I am wearing a [color] [clothes]...' dan 'What a nice ...!'",
+        rubric: "7 pts: Accurately describes 3+ colored clothing items using [Color + Noun] order and includes a proper compliment. 4-5 pts: 1-2 items or word-order error. 1-3 pts: Incomplete.",
+        sampleAnswer: "Today I am wearing a white shirt, a red skirt, and black shoes. My friend is wearing a blue jacket. What a nice jacket! Thank you."
+      }
+    ];
+
+    // =========================================================================
+    // 3. FIREBASE REAL-TIME BACKEND & LOCAL FALLBACK LAYER
+    // =========================================================================
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'english-hub-grade5-sas1';
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let isCloudConnected = false;
+
+    // Collection & Doc Helpers (Strict Rule 1 paths)
+    // Public collection for shared student progress & live teacher monitoring:
+    // /artifacts/{appId}/public/data/sas1_submissions
+    // Public settings doc for answer release toggle:
+    // /artifacts/{appId}/public/data/sas1_settings/config
+
+    const APP_STATE = {
+      route: 'learn', // 'learn' | 'test' | 'teacher'
+      activeUnit: 1,
+      unitTab: 'learn', // 'learn' | 'vocab' | 'dialogue' | 'quiz'
+      miniQuizAnswers: {}, // { "1-0": 1, ... }
+      lessonStepsCompleted: [1],
+      timerSeconds: 45 * 60,
+      timerRunning: false,
+      timerInterval: null,
+
+      // Student Test State
+      studentName: 'Kak Nabila',
+      studentIdKey: 'kak-nabila',
+      testStarted: false,
+      testSubmitted: false,
+      currentQuestionIdx: 0,
+      sectionFilter: 'ALL', // 'ALL' | 'A' | 'B' | 'C'
+      answers: {}, // { Q1: 1, Q26: "bitter", Q31: "..." }
+      startTime: null,
+      submittedAt: null,
+      durationSeconds: 0,
+      elapsedTickInterval: null,
+
+      // Teacher & Shared Live Data
+      teacherAuthenticated: sessionStorage.getItem('teacher_auth_g5') === 'true',
+      teacherTab: 'overview', // 'overview' | 'review' | 'setup'
+      selectedSubmissionId: 'kak-nabila',
+      allSubmissions: {}, // keyed by docId
+      allowStudentReview: false,
+      essayScores: {}, // { Q31: 7, ... }
+      teacherFeedback: ''
+    };
+
+    // Initialize Firebase safely
+    async function initFirebaseBackend() {
+      try {
+        if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+          const firebaseConfig = JSON.parse(__firebase_config);
+          const app = initializeApp(firebaseConfig);
+          auth = getAuth(app);
+          db = getFirestore(app);
+
+          // Rule 3: Auth before queries
+          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+            await signInWithCustomToken(auth, __initial_auth_token);
+          } else {
+            await signInAnonymously(auth);
+          }
+          currentUser = auth.currentUser;
+          isCloudConnected = true;
+          updateSyncBadge(true, 'Live Cloud Sync Active');
+          setupRealtimeListeners();
+        } else {
+          throw new Error("No runtime firebase config injected.");
+        }
+      } catch (err) {
+        console.warn("Running in Local Persistence Mode (Firebase config not active):", err.message);
+        isCloudConnected = false;
+        updateSyncBadge(false, 'Local Sync Mode (Ready for Firebase)');
+        loadFromLocalFallback();
+      }
+    }
+
+    function updateSyncBadge(connected, label) {
+      const dot = document.getElementById('db-status-dot');
+      const txt = document.getElementById('db-status-text');
+      if (!dot || !txt) return;
+      if (connected) {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500';
+      } else {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-500';
+      }
+      txt.textContent = label;
+    }
+
+    function slugifyStudent(name) {
+      return (name || 'kak-nabila')
+        .toLowerCase()
+        .trim()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '') || 'kak-nabila';
+    }
+
+    function setupRealtimeListeners() {
+      if (!db || !currentUser) return;
+
+      // 1. Listen to all student submissions in real time (Rule 1 & Rule 2: simple collection query)
+      const submissionsCol = collection(db, 'artifacts', appId, 'public', 'data', 'sas1_submissions');
+      onSnapshot(
+        submissionsCol,
+        (snapshot) => {
+          const map = {};
+          snapshot.forEach((docSnap) => {
+            map[docSnap.id] = { id: docSnap.id, ...docSnap.data() };
+          });
+          APP_STATE.allSubmissions = map;
+
+          // Sync current student's remote state if exists
+          const myDoc = map[APP_STATE.studentIdKey];
+          if (myDoc) {
+            if (myDoc.answers) APP_STATE.answers = { ...APP_STATE.answers, ...myDoc.answers };
+            if (myDoc.status === 'in_progress' && !APP_STATE.testStarted && !myDoc.submittedAt) {
+              APP_STATE.testStarted = true;
+              APP_STATE.startTime = myDoc.startTime || Date.now();
+            }
+            if (myDoc.status === 'submitted') {
+              APP_STATE.testSubmitted = true;
+              APP_STATE.testStarted = true;
+              APP_STATE.startTime = myDoc.startTime;
+              APP_STATE.submittedAt = myDoc.submittedAt;
+              APP_STATE.durationSeconds = myDoc.durationSeconds || 0;
+            }
+          }
+
+          // Sync selected submission in Teacher Dashboard
+          const selectedDoc = map[APP_STATE.selectedSubmissionId] || Object.values(map)[0];
+          if (selectedDoc) {
+            APP_STATE.selectedSubmissionId = selectedDoc.id;
+            APP_STATE.essayScores = selectedDoc.essayScores || {};
+            APP_STATE.teacherFeedback = selectedDoc.teacherFeedback || '';
+          }
+
+          renderCurrentView();
+        },
+        (error) => {
+          console.error("Firestore submissions listener error:", error);
+          updateSyncBadge(false, 'Sync Warning – Using Local Cache');
+        }
+      );
+
+      // 2. Listen to shared settings (allowStudentReview toggle)
+      const settingsDoc = doc(db, 'artifacts', appId, 'public', 'data', 'sas1_settings', 'config');
+      onSnapshot(
+        settingsDoc,
+        (docSnap) => {
+          if (docSnap.exists()) {
+            APP_STATE.allowStudentReview = !!docSnap.data().allowStudentReview;
+            renderCurrentView();
+          }
+        },
+        (error) => {
+          console.error("Firestore settings listener error:", error);
+        }
+      );
+    }
+
+    // Save or update student progress to Firestore + local fallback
+    async function persistStudentProgress(extraFields = {}) {
+      const docId = slugifyStudent(APP_STATE.studentName);
+      APP_STATE.studentIdKey = docId;
+
+      const answeredCount = countAnsweredQuestions(APP_STATE.answers);
+      const grades = computeAutoGrades(APP_STATE.answers);
+
+      const payload = {
+        studentName: APP_STATE.studentName || 'Kak Nabila',
+        status: APP_STATE.testSubmitted ? 'submitted' : (APP_STATE.testStarted ? 'in_progress' : 'not_started'),
+        answers: APP_STATE.answers,
+        answeredCount,
+        totalQuestions: ASSESSMENT_QUESTIONS.length,
+        mcScore: grades.mcScore,
+        mcCorrectCount: grades.mcCorrectCount,
+        saScore: grades.saScore,
+        saCorrectCount: grades.saCorrectCount,
+        unitBreakdown: grades.unitBreakdown,
+        startTime: APP_STATE.startTime,
+        submittedAt: APP_STATE.submittedAt,
+        durationSeconds: APP_STATE.durationSeconds,
+        lastUpdated: Date.now(),
+        ...extraFields
+      };
+
+      // Save locally first for instant reliability
+      const existingLocal = JSON.parse(localStorage.getItem('eh_g5_submissions') || '{}');
+      existingLocal[docId] = {
+        ...(existingLocal[docId] || {}),
+        ...payload
+      };
+      localStorage.setItem('eh_g5_submissions', JSON.stringify(existingLocal));
+      APP_STATE.allSubmissions = existingLocal;
+
+      // Persist to Firestore if connected
+      if (isCloudConnected && db && currentUser) {
+        try {
+          const ref = doc(db, 'artifacts', appId, 'public', 'data', 'sas1_submissions', docId);
+          await setDoc(ref, payload, { merge: true });
+        } catch (e) {
+          console.error("Error writing student progress to Firestore:", e);
+        }
+      }
+    }
+
+    async function persistTeacherGrading(submissionId, essayScores, teacherFeedback) {
+      const existing = APP_STATE.allSubmissions[submissionId] || {};
+      const essayTotal = Object.values(essayScores).reduce((acc, v) => acc + (Number(v) || 0), 0);
+      const mcScore = existing.mcScore || 0;
+      const saScore = existing.saScore || 0;
+      const totalScore = mcScore + saScore + essayTotal;
+
+      const updates = {
+        essayScores,
+        essayTotal,
+        totalScore,
+        teacherFeedback,
+        gradedAt: Date.now()
+      };
+
+      // Update local cache
+      const allLocal = JSON.parse(localStorage.getItem('eh_g5_submissions') || '{}');
+      allLocal[submissionId] = { ...(allLocal[submissionId] || {}), ...updates };
+      localStorage.setItem('eh_g5_submissions', JSON.stringify(allLocal));
+      APP_STATE.allSubmissions = allLocal;
+
+      if (isCloudConnected && db && currentUser) {
+        try {
+          const ref = doc(db, 'artifacts', appId, 'public', 'data', 'sas1_submissions', submissionId);
+          await setDoc(ref, updates, { merge: true });
+        } catch (e) {
+          console.error("Error saving teacher grades:", e);
+        }
+      }
+    }
+
+    async function persistAllowStudentReview(allowed) {
+      APP_STATE.allowStudentReview = allowed;
+      localStorage.setItem('eh_g5_allow_review', allowed ? 'true' : 'false');
+
+      if (isCloudConnected && db && currentUser) {
+        try {
+          const ref = doc(db, 'artifacts', appId, 'public', 'data', 'sas1_settings', 'config');
+          await setDoc(ref, { allowStudentReview: allowed, updatedAt: Date.now() }, { merge: true });
+        } catch (e) {
+          console.error("Error updating review setting:", e);
+        }
+      }
+    }
+
+    function loadFromLocalFallback() {
+      const allLocal = JSON.parse(localStorage.getItem('eh_g5_submissions') || '{}');
+      APP_STATE.allSubmissions = allLocal;
+      APP_STATE.allowStudentReview = localStorage.getItem('eh_g5_allow_review') === 'true';
+
+      const myDoc = allLocal[APP_STATE.studentIdKey];
+      if (myDoc) {
+        APP_STATE.answers = myDoc.answers || {};
+        if (myDoc.status === 'in_progress') {
+          APP_STATE.testStarted = true;
+          APP_STATE.startTime = myDoc.startTime || Date.now();
+        } else if (myDoc.status === 'submitted') {
+          APP_STATE.testSubmitted = true;
+          APP_STATE.testStarted = true;
+          APP_STATE.startTime = myDoc.startTime;
+          APP_STATE.submittedAt = myDoc.submittedAt;
+          APP_STATE.durationSeconds = myDoc.durationSeconds || 0;
+        }
+      }
+
+      const firstSub = allLocal[APP_STATE.selectedSubmissionId] || Object.values(allLocal)[0];
+      if (firstSub) {
+        APP_STATE.selectedSubmissionId = firstSub.id || slugifyStudent(firstSub.studentName);
+        APP_STATE.essayScores = firstSub.essayScores || {};
+        APP_STATE.teacherFeedback = firstSub.teacherFeedback || '';
+      }
+      renderCurrentView();
+    }
+
+    // Listen to storage events across tabs in local mode
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'eh_g5_submissions' || e.key === 'eh_g5_allow_review') {
+        loadFromLocalFallback();
+      }
+    });
+
+    // =========================================================================
+    // 4. GRADING & ANALYTICS ENGINE
+    // =========================================================================
+    function countAnsweredQuestions(answers) {
+      let count = 0;
+      ASSESSMENT_QUESTIONS.forEach((q) => {
+        const val = answers[q.id];
+        if (q.section === 'A' && typeof val === 'number') count++;
+        if ((q.section === 'B' || q.section === 'C') && typeof val === 'string' && val.trim().length > 0) count++;
+      });
+      return count;
+    }
+
+    function normalizeShortAnswer(str) {
+      return (str || '')
+        .toLowerCase()
+        .trim()
+        .replace(/[.,!?'"-]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function checkShortAnswerCorrect(question, userRaw) {
+      if (!userRaw || typeof userRaw !== 'string') return false;
+      const cleaned = normalizeShortAnswer(userRaw);
+      if (!cleaned) return false;
+      return question.acceptedAnswers.some((acc) => normalizeShortAnswer(acc) === cleaned);
+    }
+
+    function computeAutoGrades(answers) {
+      let mcScore = 0;
+      let mcCorrectCount = 0;
+      let saScore = 0;
+      let saCorrectCount = 0;
+
+      const unitBreakdown = {
+        1: { earned: 0, maxAuto: 13, correctAuto: 0, totalAuto: 6 }, // 5 MC (10) + 1 SA (3)
+        2: { earned: 0, maxAuto: 13, correctAuto: 0, totalAuto: 6 },
+        3: { earned: 0, maxAuto: 13, correctAuto: 0, totalAuto: 6 },
+        4: { earned: 0, maxAuto: 13, correctAuto: 0, totalAuto: 6 },
+        5: { earned: 0, maxAuto: 13, correctAuto: 0, totalAuto: 6 }
+      };
+
+      ASSESSMENT_QUESTIONS.forEach((q) => {
+        if (q.section === 'A') {
+          const isCorrect = answers[q.id] === q.correctIndex;
+          if (isCorrect) {
+            mcScore += q.points;
+            mcCorrectCount++;
+            unitBreakdown[q.unit].earned += q.points;
+            unitBreakdown[q.unit].correctAuto++;
+          }
+        } else if (q.section === 'B') {
+          const isCorrect = checkShortAnswerCorrect(q, answers[q.id]);
+          if (isCorrect) {
+            saScore += q.points;
+            saCorrectCount++;
+            unitBreakdown[q.unit].earned += q.points;
+            unitBreakdown[q.unit].correctAuto++;
+          }
+        }
+      });
+
+      return { mcScore, mcCorrectCount, saScore, saCorrectCount, unitBreakdown };
+    }
+
+    function generateRecommendations(submission) {
+      if (!submission || !submission.unitBreakdown) {
+        return [
+          { type: 'info', text: 'Waiting for Kak Nabila to complete the assessment to generate personalized recommendations.' }
+        ];
+      }
+
+      const recs = [];
+      const unitNames = {
+        1: 'Unit 1 (Food & Drinks Tastes)',
+        2: 'Unit 2 (Numbers & Rupiah Prices)',
+        3: 'Unit 3 (Health Problems)',
+        4: 'Unit 4 (Daily Routines & Simple Present Tense)',
+        5: 'Unit 5 (Clothes, Colors & Compliments)'
+      };
+
+      Object.entries(submission.unitBreakdown).forEach(([uId, stats]) => {
+        const pct = Math.round((stats.earned / stats.maxAuto) * 100);
+        if (pct >= 85) {
+          recs.push({
+            type: 'strength',
+            text: `🌟 Strong mastery in ${unitNames[uId]} (${pct}%). Keep up the great work!`
+          });
+        } else if (pct >= 60) {
+          recs.push({
+            type: 'moderate',
+            text: `👍 Good progress in ${unitNames[uId]} (${pct}%). Review key vocabulary cards once more before SAS.`
+          });
+        } else {
+          recs.push({
+            type: 'improve',
+            text: `📌 Needs focused practice in ${unitNames[uId]} (${pct}%). Revisit the Indonesian explanations and mini-quiz in the Learning Room.`
+          });
+        }
+      });
+
+      if ((submission.saCorrectCount || 0) < 3) {
+        recs.push({
+          type: 'improve',
+          text: '✍️ Spelling & Short Answers: Practice writing English vocabulary (bitter, fifty thousand, headache, black shoes) carefully.'
+        });
+      }
+
+      return recs;
+    }
+
+    // =========================================================================
+    // 5. AUDIO PRONUNCIATION, TOASTS, MODALS & ROUTING
+    // =========================================================================
+    window.speakEnglish = function (text) {
+      if (!('speechSynthesis' in window)) {
+        showToast('Audio pronunciation is not supported in this browser.', 'warning');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'en-US';
+      utterance.rate = 0.92;
+      utterance.pitch = 1.05;
+      window.speechSynthesis.speak(utterance);
+    };
+
+    window.showToast = function (message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const colors = {
+        success: 'bg-emerald-600 text-white border-emerald-400',
+        info: 'bg-pastelBlue-600 text-white border-pastelBlue-400',
+        warning: 'bg-amber-500 text-slate-900 border-amber-300',
+        error: 'bg-rose-600 text-white border-rose-400'
+      };
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-lg border font-bold text-sm flex items-center gap-2 transition-all transform translate-y-2 opacity-0 ${colors[type] || colors.info}`;
+      el.innerHTML = `<span>${type === 'success' ? '🎉' : type === 'warning' ? '⚠️' : '💡'}</span><span>${message}</span>`;
+      container.appendChild(el);
+      requestAnimationFrame(() => {
+        el.classList.remove('translate-y-2', 'opacity-0');
+      });
+      setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => el.remove(), 300);
+      }, 3200);
+    };
+
+    window.openModal = function (htmlContent) {
+      const backdrop = document.getElementById('modal-backdrop');
+      const box = document.getElementById('modal-box');
+      box.innerHTML = htmlContent;
+      backdrop.classList.remove('hidden');
+      backdrop.classList.add('flex');
+    };
+
+    window.closeModal = function () {
+      const backdrop = document.getElementById('modal-backdrop');
+      backdrop.classList.add('hidden');
+      backdrop.classList.remove('flex');
+    };
+
+    function getShareableUrls() {
+      const origin = window.location.origin;
+      const pathname = window.location.pathname || '/';
+      const hasHttpOrigin =
+        typeof origin === 'string' &&
+        (origin.startsWith('http://') || origin.startsWith('https://')) &&
+        origin !== 'null';
+
+      const isLocalOrSandbox =
+        !hasHttpOrigin ||
+        window.location.hostname === 'localhost' ||
+        window.location.hostname === '127.0.0.1' ||
+        window.location.hostname.includes('usercontent.goog') ||
+        window.location.hostname.includes('webcontainer') ||
+        window.location.hostname.includes('stackblitz') ||
+        window.location.hostname.includes('csb.app') ||
+        window.location.hostname.includes('preview');
+
+      const baseUrl = hasHttpOrigin ? `${origin}${pathname}` : '#/learn';
+      const learnUrl = hasHttpOrigin ? `${origin}${pathname}#/learn` : '#/learn';
+      const testUrl = hasHttpOrigin ? `${origin}${pathname}#/test` : '#/test';
+      const teacherUrl = hasHttpOrigin ? `${origin}${pathname}#/teacher` : '#/teacher';
+
+      return {
+        baseUrl,
+        learnUrl,
+        testUrl,
+        teacherUrl,
+        isPublicHosted: hasHttpOrigin && !isLocalOrSandbox
+      };
+    }
+
+    function getWhatsAppShareMessage() {
+      const { testUrl, isPublicHosted } = getShareableUrls();
+      const noteLine = isPublicHosted
+        ? ''
+        : `\n\n_(Catatan: Jika link di atas dibuka dari pratinjau lokal/sandbox, pastikan file index.html sudah di-publish ke GitHub Pages, Netlify, atau Vercel agar bisa dibuka langsung dari HP Kak Nabila.)_`;
+
+      return (
+        `Halo Kak Nabila! Yuk kerjakan latihan soal SAS 1 Bahasa Inggris Kelas 5 di link berikut: ${testUrl}\n\n` +
+        `Ketik namamu (Kak Nabila), baca petunjuknya, lalu kerjakan dengan teliti ya. You can do it! 💪🌟${noteLine}`
+      );
+    }
+
+    function renderHostingHelperBanner() {
+      const { testUrl, isPublicHosted } = getShareableUrls();
+      if (isPublicHosted) {
+        return `
+          <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="font-extrabold">🌐 Link Publik Siap Dibagikan:</span>
+              <span class="font-mono ml-1">${testUrl}</span>
+            </div>
+            <span class="font-bold text-emerald-700">Bisa dibuka langsung di HP Kak Nabila!</span>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="p-4 rounded-2xl bg-amber-50 border-2 border-amber-300 text-xs text-amber-950 space-y-1.5">
+          <div class="font-extrabold text-amber-900 flex items-center gap-1.5">
+            <span>⚠️ Info Link Lokal / Pratinjau (Sandbox)</span>
+          </div>
+          <p class="leading-relaxed">
+            Saat ini aplikasi berjalan di URL pratinjau/lokal (<code>${testUrl}</code>). Link ini mungkin hanya bisa dibuka di perangkat/sesi pratinjau saat ini. Agar <strong>Kak Nabila</strong> bisa membuka link soal dari HP-nya sendiri kapan saja, publish file <code>index.html</code> ke hosting publik gratis seperti:
+          </p>
+          <ul class="list-disc list-inside font-semibold text-amber-900 space-y-0.5">
+            <li><strong>GitHub Pages:</strong> Upload <code>index.html</code> ke repository lalu aktifkan Pages (<code>Settings → Pages</code>).</li>
+            <li><strong>Netlify:</strong> Drag &amp; drop folder berisi <code>index.html</code> ke <em>app.netlify.com/drop</em> untuk mendapat link HTTPS instan.</li>
+            <li><strong>Vercel:</strong> Import project/file <code>index.html</code> di Vercel untuk link HTTPS otomatis.</li>
+          </ul>
+        </div>
+      `;
+    }
+
+    window.copyTestLink = function () {
+      const { testUrl } = getShareableUrls();
+      copyTextToClipboard(testUrl, 'Link Soal SAS 1');
+    };
+
+    window.copyTextToClipboard = function (text, label = 'Link') {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showToast(`${label} copied to clipboard!`, 'success');
+      } catch (err) {
+        showToast('Could not copy automatically. Please select and copy the link.', 'warning');
+      }
+      document.body.removeChild(temp);
+    };
+
+    window.shareAssessmentOnWhatsApp = function () {
+      const msg = encodeURIComponent(getWhatsAppShareMessage());
+      window.open(`https://wa.me/?text=${msg}`, '_blank');
+    };
+
+    window.openShareModal = function () {
+      const { learnUrl, testUrl, teacherUrl } = getShareableUrls();
+      openModal(`
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="font-display text-xl font-bold text-slate-800">🔗 Shareable Platform Links</h3>
+          <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center font-bold text-slate-600">✕</button>
+        </div>
+        <p class="text-sm text-slate-600 mb-3">Use these direct links for Kak Nabila's study session, live SAS 1 test, and your private Teacher Dashboard:</p>
+        <div class="mb-4">${renderHostingHelperBanner()}</div>
+        <div class="space-y-3">
+          <div class="p-3 rounded-2xl bg-pastelBlue-50 border border-pastelBlue-200">
+            <div class="text-xs font-extrabold text-pastelBlue-700 uppercase mb-1">1. Student Learning Room URL</div>
+            <div class="flex items-center gap-2">
+              <input type="text" readonly value="${learnUrl}" class="w-full text-xs bg-white px-3 py-2 rounded-xl border border-pastelBlue-200 text-slate-700 font-mono" />
+              <button onclick="copyTextToClipboard('${learnUrl}', 'Learning Room URL')" class="px-3 py-2 rounded-xl bg-pastelBlue-500 text-white text-xs font-bold hover:bg-pastelBlue-600 shrink-0">Copy</button>
+            </div>
+          </div>
+
+          <div class="p-3 rounded-2xl bg-cream-100 border border-amber-300">
+            <div class="text-xs font-extrabold text-amber-800 uppercase mb-1">2. Student Assessment (SAS Test) URL</div>
+            <div class="flex items-center gap-2 mb-2">
+              <input type="text" readonly value="${testUrl}" class="w-full text-xs bg-white px-3 py-2 rounded-xl border border-amber-300 text-slate-700 font-mono" />
+              <button onclick="copyTextToClipboard('${testUrl}', 'Link Soal SAS 1')" class="px-3 py-2 rounded-xl bg-amber-500 text-white text-xs font-bold hover:bg-amber-600 shrink-0">Salin Link Soal</button>
+            </div>
+            <button onclick="shareAssessmentOnWhatsApp()" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-extrabold flex items-center justify-center gap-2 shadow-xs">
+              <span>💬</span><span>Bagikan Link Soal ke WhatsApp</span>
+            </button>
+          </div>
+
+          <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="text-xs font-extrabold text-slate-700 uppercase mb-1">3. Private Teacher Dashboard URL</div>
+            <div class="flex items-center gap-2">
+              <input type="text" readonly value="${teacherUrl}" class="w-full text-xs bg-white px-3 py-2 rounded-xl border border-slate-200 text-slate-700 font-mono" />
+              <button onclick="copyTextToClipboard('${teacherUrl}', 'Teacher Dashboard URL')" class="px-3 py-2 rounded-xl bg-slate-700 text-white text-xs font-bold hover:bg-slate-800 shrink-0">Copy</button>
+            </div>
+          </div>
+        </div>
+      `);
+    };
+
+    window.navigateTo = function (route) {
+      APP_STATE.route = route;
+      window.location.hash = `#/${route}`;
+      updateNavPills();
+      renderCurrentView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    function parseRouteFromHash() {
+      const hash = window.location.hash.replace(/^#\/?/, '').toLowerCase();
+      if (hash.startsWith('test')) return 'test';
+      if (hash.startsWith('teacher')) return 'teacher';
+      return 'learn';
+    }
+
+    window.addEventListener('hashchange', () => {
+      APP_STATE.route = parseRouteFromHash();
+      updateNavPills();
+      renderCurrentView();
+    });
+
+    function updateNavPills() {
+      ['learn', 'test', 'teacher'].forEach((r) => {
+        const btn = document.getElementById(`nav-${r}`);
+        if (!btn) return;
+        if (APP_STATE.route === r) {
+          btn.className = 'tab-pill px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-1.5 bg-pastelBlue-500 text-white shadow-xs';
+        } else {
+          btn.className = 'tab-pill px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 text-slate-600 hover:bg-white';
+        }
+      });
+    }
+
+    function formatDuration(seconds) {
+      const s = Math.max(0, Math.floor(seconds || 0));
+      const mins = Math.floor(s / 60);
+      const secs = s % 60;
+      return `${String(mins).padStart(2, '0')}m ${String(secs).padStart(2, '0')}s`;
+    }
+
+    function formatTimeClock(ts) {
+      if (!ts) return '—';
+      const d = new Date(ts);
+      return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + ' • ' + d.toLocaleDateString();
+    }
+
+    // =========================================================================
+    // 6. PAGE 1: LEARNING ROOM ("Let's Learn English!")
+    // =========================================================================
+    window.toggleLessonTimer = function () {
+      if (APP_STATE.timerRunning) {
+        clearInterval(APP_STATE.timerInterval);
+        APP_STATE.timerRunning = false;
+      } else {
+        APP_STATE.timerRunning = true;
+        APP_STATE.timerInterval = setInterval(() => {
+          if (APP_STATE.timerSeconds > 0) {
+            APP_STATE.timerSeconds--;
+            const el = document.getElementById('session-timer-display');
+            if (el) {
+              const m = Math.floor(APP_STATE.timerSeconds / 60);
+              const s = APP_STATE.timerSeconds % 60;
+              el.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+            }
+          } else {
+            clearInterval(APP_STATE.timerInterval);
+            APP_STATE.timerRunning = false;
+            showToast('45-Minute Session Complete! Great job, Kak Nabila!', 'success');
+          }
+        }, 1000);
+      }
+      renderCurrentView();
+    };
+
+    window.resetLessonTimer = function () {
+      clearInterval(APP_STATE.timerInterval);
+      APP_STATE.timerRunning = false;
+      APP_STATE.timerSeconds = 45 * 60;
+      renderCurrentView();
+    };
+
+    window.toggleLessonStep = function (stepId, unitJump) {
+      const idx = APP_STATE.lessonStepsCompleted.indexOf(stepId);
+      if (idx === -1) {
+        APP_STATE.lessonStepsCompleted.push(stepId);
+        showToast('Awesome! Lesson step completed! 🌟', 'success');
+      } else {
+        APP_STATE.lessonStepsCompleted.splice(idx, 1);
+      }
+      if (unitJump) {
+        APP_STATE.activeUnit = unitJump;
+        APP_STATE.unitTab = 'learn';
+      }
+      renderCurrentView();
+    };
+
+    window.selectUnit = function (unitId) {
+      APP_STATE.activeUnit = unitId;
+      APP_STATE.unitTab = 'learn';
+      renderCurrentView();
+    };
+
+    window.selectUnitTab = function (tab) {
+      APP_STATE.unitTab = tab;
+      renderCurrentView();
+    };
+
+    window.answerMiniQuiz = function (unitId, qIdx, optIdx) {
+      const key = `${unitId}-${qIdx}`;
+      APP_STATE.miniQuizAnswers[key] = optIdx;
+      const unit = UNITS_DATA.find((u) => u.id === unitId);
+      if (unit && unit.miniQuiz[qIdx].answer === optIdx) {
+        showToast('Correct! Great job, Kak Nabila! 🎉', 'success');
+        // Check if all 3 mini quiz questions in this unit are right
+        const allRight = unit.miniQuiz.every((mq, i) => APP_STATE.miniQuizAnswers[`${unitId}-${i}`] === mq.answer);
+        if (allRight && typeof confetti === 'function') {
+          confetti({ particleCount: 55, spread: 60, origin: { y: 0.7 } });
+        }
+      } else {
+        showToast('Nice try! Check the explanation below and try again 💪', 'warning');
+      }
+      renderCurrentView();
+    };
+
+    function renderLearningRoom() {
+      const unit = UNITS_DATA.find((u) => u.id === APP_STATE.activeUnit) || UNITS_DATA[0];
+      const completedStepsCount = APP_STATE.lessonStepsCompleted.length;
+      const lessonProgressPct = Math.round((completedStepsCount / LESSON_STEPS.length) * 100);
+      const mins = Math.floor(APP_STATE.timerSeconds / 60);
+      const secs = APP_STATE.timerSeconds % 60;
+
+      return `
+        <!-- Hero Banner -->
+        <section class="rounded-3xl bg-gradient-to-r from-pastelBlue-400 via-pastelBlue-500 to-sky-500 text-white p-6 sm:p-8 shadow-soft mb-6 relative overflow-hidden">
+          <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="max-w-2xl">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 backdrop-blur-xs text-xs font-extrabold mb-3">
+                <span>✨ WELCOME, KAK NABILA!</span>
+                <span>•</span>
+                <span>SEMESTER 1 SAS PREP</span>
+              </div>
+              <h1 class="font-display text-3xl sm:text-4xl font-bold mb-2">Let's Learn English! 🎒</h1>
+              <p class="text-pastelBlue-50 text-sm sm:text-base font-medium leading-relaxed">
+                Pelajari 5 Unit materi Bahasa Inggris Kelas 5 dengan kartu kosakata bersuara, dialog seru, dan mini-kuis sebelum mengerjakan tantangan SAS 1. <strong>You can do it!</strong>
+              </p>
+            </div>
+
+            <!-- 45-Minute Session Timer Card -->
+            <div class="bg-white/95 text-slate-800 rounded-2xl p-4 sm:p-5 shadow-lg border border-pastelBlue-200 min-w-[260px]">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-pastelBlue-600">⏱️ 45-Min Lesson Timer</span>
+                <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-softYellow-300 text-slate-800">${lessonProgressPct}% Done</span>
+              </div>
+              <div id="session-timer-display" class="font-display text-3xl font-bold text-slate-800 my-1">
+                ${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}
+              </div>
+              <div class="flex items-center gap-2 mt-2">
+                <button onclick="toggleLessonTimer()" class="flex-1 py-2 px-3 rounded-xl font-bold text-xs text-white ${APP_STATE.timerRunning ? 'bg-amber-500 hover:bg-amber-600' : 'bg-emerald-500 hover:bg-emerald-600'} transition">
+                  ${APP_STATE.timerRunning ? '⏸ Pause' : '▶️ Start Timer'}
+                </button>
+                <button onclick="resetLessonTimer()" class="py-2 px-3 rounded-xl font-bold text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+                  ↺ Reset
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 45-Minute Structured Learning Flow -->
+        <section class="bg-white rounded-3xl p-5 sm:p-6 shadow-card border border-pastelBlue-100 mb-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <div>
+              <h2 class="font-display text-xl font-bold text-slate-800">🗓️ 45-Minute Structured Learning Flow</h2>
+              <p class="text-xs text-slate-500 font-semibold">Klik setiap langkah untuk menandai progres belajarmu hari ini!</p>
+            </div>
+            <div class="w-full sm:w-48">
+              <div class="flex justify-between text-xs font-bold text-slate-600 mb-1">
+                <span>Session Progress</span>
+                <span>${completedStepsCount}/${LESSON_STEPS.length} Steps</span>
+              </div>
+              <div class="w-full h-2.5 bg-pastelBlue-100 rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-pastelBlue-400 to-emerald-400 transition-all duration-300" style="width: ${lessonProgressPct}%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5">
+            ${LESSON_STEPS.map((step) => {
+              const done = APP_STATE.lessonStepsCompleted.includes(step.id);
+              return `
+                <button onclick="toggleLessonStep(${step.id}, ${step.unitJump})" class="text-left p-3 rounded-2xl border-2 transition flex flex-col justify-between ${done ? 'bg-emerald-50 border-emerald-400' : 'bg-cream-50 border-pastelBlue-100 hover:border-pastelBlue-300'}">
+                  <div class="flex items-center justify-between gap-1 mb-1.5">
+                    <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full ${done ? 'bg-emerald-500 text-white' : 'bg-pastelBlue-100 text-pastelBlue-700'}">${step.mins} mins</span>
+                    <span class="text-base">${done ? '✅' : '⬜'}</span>
+                  </div>
+                  <div class="font-display font-bold text-xs sm:text-sm text-slate-800 leading-snug mb-1">${step.title}</div>
+                  <p class="text-[11px] text-slate-500 leading-tight">${step.desc}</p>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </section>
+
+        <!-- 5 Unit Selector Tabs -->
+        <section class="mb-5">
+          <div class="flex items-center gap-2 overflow-x-auto pb-2">
+            ${UNITS_DATA.map((u) => {
+              const isSelected = u.id === unit.id;
+              return `
+                <button onclick="selectUnit(${u.id})" class="shrink-0 px-4 py-3 rounded-2xl border-2 font-display font-bold text-sm transition flex items-center gap-2 ${isSelected ? 'bg-slate-800 text-white border-slate-800 shadow-md scale-[1.02]' : 'bg-white text-slate-700 border-pastelBlue-200 hover:bg-pastelBlue-50'}">
+                  <span class="px-2 py-0.5 rounded-lg text-xs ${isSelected ? 'bg-softYellow-300 text-slate-900' : 'bg-pastelBlue-100 text-pastelBlue-700'}">${u.code}</span>
+                  <span>${u.title}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </section>
+
+        <!-- Active Unit Detailed Learning Workspace -->
+        <section class="bg-white rounded-3xl shadow-soft border-2 border-pastelBlue-200 overflow-hidden">
+          <!-- Unit Header Banner -->
+          <div class="bg-gradient-to-r ${unit.accentBg} p-6 sm:p-8 border-b border-pastelBlue-100">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
+              <div class="lg:col-span-2">
+                <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold border ${unit.badgeColor} mb-2">
+                  ${unit.code.toUpperCase()} • ${unit.topic.toUpperCase()}
+                </span>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-800 mb-3">${unit.title}</h2>
+
+                <!-- 1. Learning Objectives -->
+                <div class="bg-white/85 rounded-2xl p-4 border border-white shadow-xs">
+                  <h3 class="font-display text-sm font-bold text-pastelBlue-700 mb-2">🎯 1. Learning Objectives (Tujuan Pembelajaran):</h3>
+                  <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700">
+                    ${unit.objectives.map((obj) => `<li class="flex items-start gap-2"><span class="text-emerald-500 font-bold">✔</span><span>${obj}</span></li>`).join('')}
+                  </ul>
+                </div>
+              </div>
+
+              <!-- 6. Cute Educational SVG Illustration -->
+              <div class="bg-white/80 rounded-3xl p-4 border border-white text-center shadow-xs">
+                ${unit.illustration}
+                <p class="text-xs font-extrabold text-slate-500 mt-1">${unit.topic}</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Inner Section Sub-Navigation -->
+          <div class="px-6 pt-4 bg-pastelBlue-50/60 border-b border-pastelBlue-100 flex flex-wrap gap-2">
+            <button onclick="selectUnitTab('learn')" class="px-4 py-2.5 rounded-t-2xl font-bold text-xs sm:text-sm transition ${APP_STATE.unitTab === 'learn' ? 'bg-white text-pastelBlue-700 border-t-2 border-x-2 border-pastelBlue-200' : 'text-slate-600 hover:text-slate-900'}">
+              📖 Explanation &amp; Grammar
+            </button>
+            <button onclick="selectUnitTab('vocab')" class="px-4 py-2.5 rounded-t-2xl font-bold text-xs sm:text-sm transition ${APP_STATE.unitTab === 'vocab' ? 'bg-white text-pastelBlue-700 border-t-2 border-x-2 border-pastelBlue-200' : 'text-slate-600 hover:text-slate-900'}">
+              🔊 Vocabulary Cards (${unit.vocabulary.length})
+            </button>
+            <button onclick="selectUnitTab('dialogue')" class="px-4 py-2.5 rounded-t-2xl font-bold text-xs sm:text-sm transition ${APP_STATE.unitTab === 'dialogue' ? 'bg-white text-pastelBlue-700 border-t-2 border-x-2 border-pastelBlue-200' : 'text-slate-600 hover:text-slate-900'}">
+              💬 Examples &amp; Dialogue
+            </button>
+            <button onclick="selectUnitTab('quiz')" class="px-4 py-2.5 rounded-t-2xl font-bold text-xs sm:text-sm transition ${APP_STATE.unitTab === 'quiz' ? 'bg-white text-pastelBlue-700 border-t-2 border-x-2 border-pastelBlue-200' : 'text-slate-600 hover:text-slate-900'}">
+              ⭐ Mini Quiz (3 Questions)
+            </button>
+          </div>
+
+          <!-- Active Tab Content -->
+          <div class="p-6 sm:p-8">
+            ${renderUnitTabContent(unit)}
+          </div>
+
+          <!-- Bottom Navigation Between Units & CTA to Test -->
+          <div class="px-6 py-4 bg-cream-50 border-t border-pastelBlue-100 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+              ${unit.id > 1 ? `<button onclick="selectUnit(${unit.id - 1})" class="px-4 py-2 rounded-xl bg-white border border-pastelBlue-200 text-xs sm:text-sm font-bold text-slate-700 hover:bg-pastelBlue-50">← Previous Unit</button>` : ''}
+              ${unit.id < 5 ? `<button onclick="selectUnit(${unit.id + 1})" class="px-4 py-2 rounded-xl bg-pastelBlue-500 text-white text-xs sm:text-sm font-bold hover:bg-pastelBlue-600">Next Unit →</button>` : ''}
+            </div>
+            <button onclick="navigateTo('test')" class="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-softYellow-300 to-softYellow-400 hover:from-softYellow-400 hover:to-amber-400 text-slate-900 font-display font-bold text-sm shadow-xs flex items-center gap-2">
+              <span>🚀 Ready for SAS 1 Practice Test (35 Questions)</span>
+            </button>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderUnitTabContent(unit) {
+      if (APP_STATE.unitTab === 'learn') {
+        return `
+          <div class="space-y-6">
+            <!-- 2. Simple Indonesian Explanation -->
+            <div class="p-5 rounded-2xl bg-pastelBlue-50 border border-pastelBlue-200">
+              <h3 class="font-display text-lg font-bold text-pastelBlue-800 mb-2">🇮🇩 Penjelasan Materi (Simple Indonesian Explanation)</h3>
+              <p class="text-slate-700 text-sm sm:text-base leading-relaxed">${unit.explanationID}</p>
+            </div>
+
+            <!-- 7. Important Notes to Remember -->
+            <div class="p-5 rounded-2xl bg-cream-100 border-2 border-softYellow-300">
+              <h3 class="font-display text-lg font-bold text-amber-900 mb-3">📌 Important Notes to Remember (Catatan Penting!)</h3>
+              <ul class="space-y-2.5">
+                ${unit.notes.map((n) => `
+                  <li class="flex items-start gap-2.5 text-sm sm:text-base text-slate-800 bg-white/80 p-3 rounded-xl border border-amber-200">
+                    <span class="text-amber-500 font-extrabold">★</span>
+                    <span>${n}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+
+            <div class="flex justify-end">
+              <button onclick="selectUnitTab('vocab')" class="px-5 py-2.5 rounded-xl bg-pastelBlue-500 text-white font-bold text-sm hover:bg-pastelBlue-600">
+                Continue to Vocabulary Cards →
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      if (APP_STATE.unitTab === 'vocab') {
+        return `
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div>
+                <h3 class="font-display text-lg font-bold text-slate-800">🔤 Interactive Vocabulary Cards</h3>
+                <p class="text-xs text-slate-500 font-semibold">Klik tombol 🔊 <strong>Listen</strong> pada setiap kartu untuk mendengar pengucapan Bahasa Inggrisnya!</p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-extrabold">Keep learning! 🌟</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              ${unit.vocabulary.map((v) => `
+                <div class="vocab-card p-4 rounded-2xl bg-gradient-to-b from-white to-pastelBlue-50/50 border-2 border-pastelBlue-100 shadow-xs flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="text-3xl">${v.emoji}</span>
+                      <button onclick="speakEnglish('${v.en.replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-xl bg-pastelBlue-100 hover:bg-pastelBlue-500 hover:text-white text-pastelBlue-700 text-xs font-extrabold transition flex items-center gap-1" title="Listen pronunciation">
+                        <span>🔊</span><span>Listen</span>
+                      </button>
+                    </div>
+                    <div class="font-display text-lg font-bold text-slate-800">${v.en}</div>
+                    <div class="text-xs font-extrabold text-pastelBlue-600 mb-2">= ${v.id}</div>
+                  </div>
+                  <div class="pt-2 border-t border-pastelBlue-100 text-xs text-slate-600 italic flex items-center justify-between gap-1">
+                    <span>"${v.sample}"</span>
+                    <button onclick="speakEnglish('${v.sample.replace(/'/g, "\\'")}')" class="text-pastelBlue-500 hover:text-pastelBlue-700 font-bold shrink-0" title="Listen sentence">▶️</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+
+            ${unit.colorsList ? `
+              <div class="mt-6 p-5 rounded-2xl bg-cream-50 border border-pastelBlue-200">
+                <h4 class="font-display text-base font-bold text-slate-800 mb-3">🎨 10 Essential Colors (Klik warna untuk mendengar pengucapannya):</h4>
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+                  ${unit.colorsList.map((c) => `
+                    <button onclick="speakEnglish('${c.en}')" class="p-2.5 rounded-xl bg-white border border-slate-200 hover:border-pastelBlue-400 flex items-center gap-2.5 transition text-left">
+                      <span class="w-6 h-6 rounded-full border border-slate-300 shrink-0" style="background-color: ${c.hex}"></span>
+                      <div>
+                        <div class="text-xs font-extrabold text-slate-800">${c.en}</div>
+                        <div class="text-[11px] text-slate-500">${c.id}</div>
+                      </div>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            ` : ''}
+
+            <div class="flex justify-end mt-6">
+              <button onclick="selectUnitTab('dialogue')" class="px-5 py-2.5 rounded-xl bg-pastelBlue-500 text-white font-bold text-sm hover:bg-pastelBlue-600">
+                Continue to Examples &amp; Dialogue →
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      if (APP_STATE.unitTab === 'dialogue') {
+        return `
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- 4. Example Sentences -->
+            <div class="p-5 rounded-2xl bg-cream-50 border border-amber-200">
+              <h3 class="font-display text-lg font-bold text-slate-800 mb-3">✍️ 4. Example Sentences (Contoh Kalimat)</h3>
+              <div class="space-y-3">
+                ${unit.examples.map((ex) => `
+                  <div class="p-3.5 rounded-xl bg-white border border-amber-100 shadow-2xs">
+                    <div class="flex items-start justify-between gap-2">
+                      <p class="font-bold text-sm sm:text-base text-slate-800">${ex.en}</p>
+                      <button onclick="speakEnglish('${ex.en.replace(/'/g, "\\'")}')" class="px-2 py-1 rounded-lg bg-pastelBlue-100 text-pastelBlue-700 text-xs font-bold shrink-0">🔊</button>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-1">${ex.id}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- 5. Short Bilingual Dialogue -->
+            <div class="p-5 rounded-2xl bg-pastelBlue-50 border border-pastelBlue-200">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-display text-lg font-bold text-slate-800">💬 5. Short Dialogue (Percakapan Singkat)</h3>
+                <button onclick="speakEnglish('${unit.dialogue.map((d) => d.text).join(' ').replace(/'/g, "\\'")}')" class="px-3 py-1 rounded-xl bg-pastelBlue-500 text-white text-xs font-bold hover:bg-pastelBlue-600">
+                  🔊 Listen All
+                </button>
+              </div>
+              <div class="space-y-3">
+                ${unit.dialogue.map((line, i) => `
+                  <div class="p-3.5 rounded-2xl ${i % 2 === 0 ? 'bg-white border border-pastelBlue-200 mr-4' : 'bg-softYellow-300/35 border border-amber-200 ml-4'}">
+                    <div class="flex items-center justify-between mb-1">
+                      <span class="text-xs font-extrabold text-pastelBlue-700">${line.speaker}</span>
+                      <button onclick="speakEnglish('${line.text.replace(/'/g, "\\'")}')" class="text-xs text-pastelBlue-600 font-bold">🔊</button>
+                    </div>
+                    <p class="text-sm font-bold text-slate-800">${line.text}</p>
+                    <p class="text-xs text-slate-500 mt-0.5">${line.trans}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="lg:col-span-2 flex justify-end">
+              <button onclick="selectUnitTab('quiz')" class="px-5 py-2.5 rounded-xl bg-emerald-500 text-white font-bold text-sm hover:bg-emerald-600">
+                Try Unit ${unit.id} Mini Quiz →
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      // Mini Quiz Tab (3 questions)
+      return `
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="font-display text-lg font-bold text-slate-800">⭐ ${unit.code} Mini Quiz (3 Questions)</h3>
+              <p class="text-xs text-slate-500 font-semibold">Uji pemahamanmu sebelum lanjut ke unit berikutnya!</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-softYellow-300 text-slate-800 text-xs font-extrabold">You can do it! 💪</span>
+          </div>
+
+          <div class="space-y-4">
+            ${unit.miniQuiz.map((mq, qIdx) => {
+              const selected = APP_STATE.miniQuizAnswers[`${unit.id}-${qIdx}`];
+              const hasAnswered = typeof selected === 'number';
+              const isCorrect = selected === mq.answer;
+              return `
+                <div class="p-4 sm:p-5 rounded-2xl bg-cream-50 border-2 ${hasAnswered ? (isCorrect ? 'border-emerald-400' : 'border-rose-300') : 'border-pastelBlue-100'}">
+                  <p class="font-bold text-sm sm:text-base text-slate-800 mb-3">${qIdx + 1}. ${mq.q}</p>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    ${mq.options.map((opt, oIdx) => {
+                      let btnStyle = 'bg-white border-slate-200 hover:border-pastelBlue-400 text-slate-700';
+                      if (hasAnswered && oIdx === selected) {
+                        btnStyle = isCorrect
+                          ? 'bg-emerald-500 border-emerald-600 text-white font-extrabold'
+                          : 'bg-rose-500 border-rose-600 text-white font-extrabold';
+                      }
+                      return `
+                        <button onclick="answerMiniQuiz(${unit.id}, ${qIdx}, ${oIdx})" class="p-3 rounded-xl border-2 text-left text-xs sm:text-sm font-semibold transition flex items-center gap-2 ${btnStyle}">
+                          <span class="w-6 h-6 rounded-full bg-slate-100 text-slate-800 text-xs font-extrabold flex items-center justify-center shrink-0">${String.fromCharCode(65 + oIdx)}</span>
+                          <span>${opt}</span>
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+                  ${hasAnswered ? `
+                    <div class="mt-3 p-3 rounded-xl text-xs font-semibold ${isCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+                      ${isCorrect ? '🎉 Great job! ' : '💡 Penjelasan: '}${mq.explanation}
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 7. PAGE 2: PLACEMENT TEST / SAS PRACTICE TEST (35 QUESTIONS)
+    // =========================================================================
+    window.updateStudentNameInput = function (val) {
+      APP_STATE.studentName = val;
+      APP_STATE.studentIdKey = slugifyStudent(val);
+    };
+
+    window.startAssessment = async function () {
+      const nameTrimmed = (APP_STATE.studentName || '').trim();
+      if (!nameTrimmed) {
+        showToast('Please enter your name first (e.g., Kak Nabila)!', 'warning');
+        return;
+      }
+      APP_STATE.studentName = nameTrimmed;
+      APP_STATE.studentIdKey = slugifyStudent(nameTrimmed);
+
+      // Check if already submitted
+      const existing = APP_STATE.allSubmissions[APP_STATE.studentIdKey];
+      if (existing && existing.status === 'submitted') {
+        APP_STATE.testSubmitted = true;
+        APP_STATE.testStarted = true;
+        APP_STATE.answers = existing.answers || {};
+        APP_STATE.startTime = existing.startTime;
+        APP_STATE.submittedAt = existing.submittedAt;
+        APP_STATE.durationSeconds = existing.durationSeconds || 0;
+        renderCurrentView();
+        return;
+      }
+
+      APP_STATE.testStarted = true;
+      APP_STATE.startTime = existing?.startTime || Date.now();
+      await persistStudentProgress({ status: 'in_progress' });
+      startElapsedTicker();
+      showToast(`Good luck, ${APP_STATE.studentName}! Your progress is saved automatically. 🌟`, 'success');
+      renderCurrentView();
+    };
+
+    function startElapsedTicker() {
+      if (APP_STATE.elapsedTickInterval) clearInterval(APP_STATE.elapsedTickInterval);
+      APP_STATE.elapsedTickInterval = setInterval(() => {
+        if (!APP_STATE.testStarted || APP_STATE.testSubmitted || !APP_STATE.startTime) return;
+        const sec = Math.floor((Date.now() - APP_STATE.startTime) / 1000);
+        const el = document.getElementById('test-elapsed-timer');
+        if (el) el.textContent = formatDuration(sec);
+      }, 1000);
+    }
+
+    window.selectQuestionIndex = function (idx) {
+      APP_STATE.currentQuestionIdx = Math.max(0, Math.min(ASSESSMENT_QUESTIONS.length - 1, idx));
+      renderCurrentView();
+    };
+
+    window.setSectionFilter = function (sec) {
+      APP_STATE.sectionFilter = sec;
+      if (sec === 'A') APP_STATE.currentQuestionIdx = 0;
+      if (sec === 'B') APP_STATE.currentQuestionIdx = 25;
+      if (sec === 'C') APP_STATE.currentQuestionIdx = 30;
+      renderCurrentView();
+    };
+
+    let saveDebounceTimer = null;
+    window.recordAnswer = function (qId, value, rerender = true) {
+      if (APP_STATE.testSubmitted) return;
+      APP_STATE.answers[qId] = value;
+
+      if (rerender) {
+        renderCurrentView();
+      } else {
+        // Update answered counter badge live without losing textarea focus
+        const countEl = document.getElementById('live-answered-count');
+        const barEl = document.getElementById('live-answered-bar');
+        const cnt = countAnsweredQuestions(APP_STATE.answers);
+        if (countEl) countEl.textContent = `${cnt} / 35 Answered`;
+        if (barEl) barEl.style.width = `${Math.round((cnt / 35) * 100)}%`;
+      }
+
+      clearTimeout(saveDebounceTimer);
+      saveDebounceTimer = setTimeout(() => {
+        persistStudentProgress({ status: 'in_progress' });
+      }, 300);
+    };
+
+    window.openReviewSubmitModal = function () {
+      if (APP_STATE.testSubmitted) return;
+      const unanswered = ASSESSMENT_QUESTIONS.filter((q) => {
+        const v = APP_STATE.answers[q.id];
+        if (q.section === 'A') return typeof v !== 'number';
+        return typeof v !== 'string' || v.trim().length === 0;
+      });
+
+      openModal(`
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="font-display text-xl font-bold text-slate-800">📋 Review Before Submitting</h3>
+          <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center font-bold text-slate-600">✕</button>
+        </div>
+
+        <div class="p-4 rounded-2xl ${unanswered.length === 0 ? 'bg-emerald-50 border border-emerald-200' : 'bg-amber-50 border border-amber-300'} mb-4">
+          <div class="font-bold text-sm ${unanswered.length === 0 ? 'text-emerald-800' : 'text-amber-900'} mb-1">
+            ${unanswered.length === 0
+              ? '🎉 Amazing! All 35 questions have been answered!'
+              : `⚠️ Warning: You still have ${unanswered.length} unanswered question(s)!`}
+          </div>
+          ${unanswered.length > 0 ? `
+            <p class="text-xs text-amber-800 mb-2">Click any number below to jump back and answer it:</p>
+            <div class="flex flex-wrap gap-1.5 max-h-32 overflow-y-auto">
+              ${unanswered.map((uq) => {
+                const idx = ASSESSMENT_QUESTIONS.findIndex((x) => x.id === uq.id);
+                return `<button onclick="closeModal(); selectQuestionIndex(${idx});" class="px-2.5 py-1 rounded-lg bg-white border border-amber-400 text-xs font-extrabold text-amber-900 hover:bg-amber-100">${uq.id}</button>`;
+              }).join('')}
+            </div>
+          ` : ''}
+        </div>
+
+        <p class="text-xs text-slate-600 mb-5">
+          Once you submit, your answers will be locked and sent directly to your Teacher for grading. Are you sure you want to submit now?
+        </p>
+
+        <div class="flex items-center justify-end gap-2.5">
+          <button onclick="closeModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">
+            ← Keep Checking
+          </button>
+          <button onclick="confirmFinalSubmit()" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-display font-bold text-sm shadow-md">
+            ✅ Yes, Submit My Test!
+          </button>
+        </div>
+      `);
+    };
+
+    window.confirmFinalSubmit = async function () {
+      if (APP_STATE.testSubmitted) return;
+      closeModal();
+
+      const now = Date.now();
+      const start = APP_STATE.startTime || now;
+      const durationSeconds = Math.max(1, Math.floor((now - start) / 1000));
+
+      APP_STATE.testSubmitted = true;
+      APP_STATE.submittedAt = now;
+      APP_STATE.durationSeconds = durationSeconds;
+      if (APP_STATE.elapsedTickInterval) clearInterval(APP_STATE.elapsedTickInterval);
+
+      await persistStudentProgress({
+        status: 'submitted',
+        submittedAt: now,
+        durationSeconds
+      });
+
+      if (typeof confetti === 'function') {
+        confetti({ particleCount: 90, spread: 75, origin: { y: 0.6 } });
+      }
+      showToast('Congratulations! Your SAS 1 Test has been submitted! 🎉', 'success');
+      renderCurrentView();
+    };
+
+    function renderTestPage() {
+      // 1. Pre-Test Welcome & Instructions Screen
+      if (!APP_STATE.testStarted) {
+        const { testUrl } = getShareableUrls();
+        return `
+          <div class="max-w-3xl mx-auto">
+            <div class="bg-white rounded-3xl shadow-soft border-2 border-pastelBlue-200 overflow-hidden">
+              <div class="bg-gradient-to-r from-pastelBlue-500 to-sky-500 text-white p-6 sm:p-8 text-center">
+                <span class="inline-block px-3 py-1 rounded-full bg-softYellow-300 text-slate-900 text-xs font-extrabold mb-3">
+                  SUMATIF AKHIR SEMESTER 1 • GRADE 5
+                </span>
+                <h1 class="font-display text-3xl sm:text-4xl font-bold mb-2">English Challenge – Grade 5 Semester 1</h1>
+                <p class="text-pastelBlue-50 text-sm sm:text-base font-semibold">Let's test your English skills! 🌟</p>
+              </div>
+
+              <div class="p-6 sm:p-8 space-y-6">
+                <!-- Quick Share Assessment Box -->
+                <div class="p-4 rounded-2xl bg-pastelBlue-50/80 border-2 border-pastelBlue-200 space-y-3">
+                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                      <div class="text-xs font-extrabold uppercase tracking-wider text-pastelBlue-700">🔗 Link Soal SAS 1 untuk Kak Nabila</div>
+                      <div class="text-xs font-mono text-slate-700 break-all mt-0.5">${testUrl}</div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 shrink-0">
+                      <button type="button" onclick="copyTestLink()" class="px-3.5 py-2 rounded-xl bg-white hover:bg-pastelBlue-100 text-pastelBlue-800 border border-pastelBlue-300 text-xs font-extrabold flex items-center gap-1.5 transition">
+                        <span>📋</span><span>Salin Link Soal</span>
+                      </button>
+                      <button type="button" onclick="shareAssessmentOnWhatsApp()" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-extrabold flex items-center gap-1.5 shadow-xs transition">
+                        <span>💬</span><span>Bagikan Link Soal ke WhatsApp</span>
+                      </button>
+                    </div>
+                  </div>
+                  ${renderHostingHelperBanner()}
+                </div>
+
+                <!-- Student Name Input -->
+                <div class="p-5 rounded-2xl bg-cream-100 border-2 border-softYellow-300">
+                  <label for="student-name-input" class="block font-display text-base font-bold text-slate-800 mb-1.5">
+                    👧 Student Name (Nama Lengkap Siswa):
+                  </label>
+                  <input
+                    id="student-name-input"
+                    type="text"
+                    value="${APP_STATE.studentName}"
+                    oninput="updateStudentNameInput(this.value)"
+                    placeholder="Enter your name (e.g., Kak Nabila)"
+                    class="w-full px-4 py-3 rounded-xl bg-white border-2 border-pastelBlue-300 focus:border-pastelBlue-500 focus:outline-none font-bold text-slate-800 text-base"
+                  />
+                  <p class="text-xs text-slate-500 mt-1.5">Your teacher will see your live progress under this name.</p>
+                </div>
+
+                <!-- Test Structure & Instructions -->
+                <div>
+                  <h2 class="font-display text-lg font-bold text-slate-800 mb-3">📌 Test Instructions (Petunjuk Pengerjaan):</h2>
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+                    <div class="p-3.5 rounded-2xl bg-pastelBlue-50 border border-pastelBlue-200">
+                      <div class="font-display font-bold text-pastelBlue-700 text-sm">Section A (25 Qs)</div>
+                      <div class="text-xs text-slate-600 mt-0.5">Multiple Choice (A, B, C, D) • 50 Points</div>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200">
+                      <div class="font-display font-bold text-emerald-700 text-sm">Section B (5 Qs)</div>
+                      <div class="text-xs text-slate-600 mt-0.5">Short Answer (Type words) • 15 Points</div>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-purple-50 border border-purple-200">
+                      <div class="font-display font-bold text-purple-700 text-sm">Section C (5 Qs)</div>
+                      <div class="text-xs text-slate-600 mt-0.5">Essay Writing (Sentences) • 35 Points</div>
+                    </div>
+                  </div>
+
+                  <ul class="space-y-2 text-xs sm:text-sm text-slate-700 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                    <li>✅ Total <strong>35 questions</strong> covering Unit 1 to Unit 5.</li>
+                    <li>💾 Your answers are <strong>saved automatically</strong> while you work.</li>
+                    <li>🧭 You can move freely between questions and review unanswered items before submitting.</li>
+                    <li>🔒 After you submit, your teacher will review your essays and release your final grade!</li>
+                  </ul>
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
+                  <button onclick="navigateTo('learn')" class="w-full sm:w-auto px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">
+                    ← Review Units First
+                  </button>
+                  <button onclick="startAssessment()" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white font-display font-bold text-base shadow-lg flex items-center justify-center gap-2">
+                    <span>🚀 Start Assessment Now</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // 2. Post-Submission Screen
+      if (APP_STATE.testSubmitted) {
+        const sub = APP_STATE.allSubmissions[APP_STATE.studentIdKey] || {};
+        const allowReview = APP_STATE.allowStudentReview;
+        const essayTotal = Object.values(sub.essayScores || {}).reduce((a, b) => a + (Number(b) || 0), 0);
+        const totalScore = (sub.mcScore || 0) + (sub.saScore || 0) + essayTotal;
+
+        return `
+          <div class="max-w-3xl mx-auto space-y-6">
+            <div class="bg-white rounded-3xl shadow-soft border-2 border-emerald-300 overflow-hidden text-center p-6 sm:p-10">
+              <div class="w-20 h-20 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-4xl mx-auto mb-4 shadow-xs">
+                🏆
+              </div>
+              <span class="inline-block px-3 py-1 rounded-full bg-softYellow-300 text-slate-900 text-xs font-extrabold mb-2">
+                ASSESSMENT SUBMITTED • GREAT JOB!
+              </span>
+              <h1 class="font-display text-3xl font-bold text-slate-800 mb-2">Well Done, ${APP_STATE.studentName}! 🎉</h1>
+              <p class="text-slate-600 text-sm sm:text-base max-w-xl mx-auto mb-6">
+                Jawabanmu sudah tersimpan dan terkirim ke Guru/Tutor. Kamu sudah berusaha dengan sangat baik!
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-xl mx-auto mb-6 text-left">
+                <div class="p-3.5 rounded-2xl bg-pastelBlue-50 border border-pastelBlue-200">
+                  <div class="text-xs text-slate-500 font-bold">Student</div>
+                  <div class="font-display font-bold text-slate-800">${APP_STATE.studentName}</div>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-cream-100 border border-amber-200">
+                  <div class="text-xs text-slate-500 font-bold">Questions Answered</div>
+                  <div class="font-display font-bold text-slate-800">${countAnsweredQuestions(APP_STATE.answers)} / 35</div>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200">
+                  <div class="text-xs text-slate-500 font-bold">Completion Time</div>
+                  <div class="font-display font-bold text-slate-800">${formatDuration(APP_STATE.durationSeconds)}</div>
+                </div>
+              </div>
+
+              ${!allowReview ? `
+                <div class="p-5 rounded-2xl bg-amber-50 border-2 border-amber-200 text-amber-900 text-sm max-w-xl mx-auto">
+                  <div class="font-display font-bold text-base mb-1">🔒 Answer Key &amp; Score Pending Teacher Review</div>
+                  <p class="text-xs sm:text-sm">
+                    Your teacher is reviewing your essay answers. Once your teacher releases the results, you will be able to view your final score and answer key here!
+                  </p>
+                </div>
+              ` : `
+                <div class="p-5 rounded-2xl bg-emerald-50 border-2 border-emerald-300 text-left max-w-2xl mx-auto">
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <h3 class="font-display text-xl font-bold text-emerald-900">🌟 Official Teacher-Released Results</h3>
+                    <span class="px-4 py-1.5 rounded-full bg-emerald-600 text-white font-display font-bold text-base">
+                      Final Score: ${totalScore} / 100
+                    </span>
+                  </div>
+                  ${sub.teacherFeedback ? `
+                    <div class="p-3.5 rounded-xl bg-white border border-emerald-200 mb-3">
+                      <div class="text-xs font-extrabold text-emerald-700 uppercase mb-1">👩‍🏫 Teacher's Note for You:</div>
+                      <p class="text-sm text-slate-800 font-semibold">${sub.teacherFeedback}</p>
+                    </div>
+                  ` : ''}
+                  <p class="text-xs text-emerald-800 font-bold">Scroll down to review all 35 questions and correct answers!</p>
+                </div>
+              `}
+            </div>
+
+            ${allowReview ? renderStudentReleasedReview(sub) : ''}
+          </div>
+        `;
+      }
+
+      // 3. Active Interactive Assessment Interface
+      const q = ASSESSMENT_QUESTIONS[APP_STATE.currentQuestionIdx];
+      const answeredCount = countAnsweredQuestions(APP_STATE.answers);
+      const progressPct = Math.round((answeredCount / ASSESSMENT_QUESTIONS.length) * 100);
+      const elapsedSec = APP_STATE.startTime ? Math.floor((Date.now() - APP_STATE.startTime) / 1000) : 0;
+
+      return `
+        <div class="space-y-5">
+          <!-- Top Test Progress Header -->
+          <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-card border border-pastelBlue-200 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-pastelBlue-100 text-pastelBlue-700 text-xs font-extrabold">👧 ${APP_STATE.studentName}</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-xs font-extrabold">💾 Auto-Saving</span>
+              </div>
+              <h1 class="font-display text-xl sm:text-2xl font-bold text-slate-800 mt-1">English Challenge – Grade 5 Semester 1</h1>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-4">
+              <div class="px-3.5 py-2 rounded-2xl bg-cream-100 border border-amber-200 text-xs">
+                <div class="text-slate-500 font-bold">Elapsed Time</div>
+                <div id="test-elapsed-timer" class="font-display font-bold text-sm text-slate-800">${formatDuration(elapsedSec)}</div>
+              </div>
+
+              <div class="min-w-[170px]">
+                <div class="flex justify-between text-xs font-extrabold text-slate-700 mb-1">
+                  <span id="live-answered-count">${answeredCount} / 35 Answered</span>
+                  <span>${progressPct}%</span>
+                </div>
+                <div class="w-full h-2.5 bg-pastelBlue-100 rounded-full overflow-hidden">
+                  <div id="live-answered-bar" class="h-full bg-gradient-to-r from-pastelBlue-500 to-emerald-500 transition-all" style="width: ${progressPct}%"></div>
+                </div>
+              </div>
+
+              <button onclick="openReviewSubmitModal()" class="px-5 py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-display font-bold text-sm shadow-sm">
+                Review &amp; Submit ✓
+              </button>
+            </div>
+          </div>
+
+          <!-- Section Quick Jump Tabs -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="setSectionFilter('A')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border ${q.section === 'A' ? 'bg-pastelBlue-500 text-white border-pastelBlue-600' : 'bg-white text-slate-700 border-pastelBlue-200'}">
+              Section A: Multiple Choice (Q1–Q25)
+            </button>
+            <button onclick="setSectionFilter('B')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border ${q.section === 'B' ? 'bg-emerald-500 text-white border-emerald-600' : 'bg-white text-slate-700 border-pastelBlue-200'}">
+              Section B: Short Answer (Q26–Q30)
+            </button>
+            <button onclick="setSectionFilter('C')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border ${q.section === 'C' ? 'bg-purple-500 text-white border-purple-600' : 'bg-white text-slate-700 border-pastelBlue-200'}">
+              Section C: Essay Writing (Q31–Q35)
+            </button>
+          </div>
+
+          <!-- Main Split: Active Question Card + Question Navigator Grid -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Active Question Area -->
+            <div class="lg:col-span-2 bg-white rounded-3xl p-6 sm:p-8 shadow-soft border-2 border-pastelBlue-200 flex flex-col justify-between">
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-100">
+                  <div class="flex items-center gap-2">
+                    <span class="px-3 py-1 rounded-xl bg-slate-800 text-white font-display font-bold text-sm">Question ${APP_STATE.currentQuestionIdx + 1} of 35</span>
+                    <span class="px-3 py-1 rounded-xl bg-pastelBlue-100 text-pastelBlue-800 text-xs font-extrabold">
+                      Section ${q.section} • Unit ${q.unit}
+                    </span>
+                  </div>
+                  <span class="text-xs font-extrabold text-amber-700 bg-cream-100 px-2.5 py-1 rounded-lg border border-amber-200">
+                    ${q.points} Points
+                  </span>
+                </div>
+
+                <!-- Question Prompt -->
+                <p class="text-base sm:text-lg font-bold text-slate-800 leading-relaxed mb-6">${q.question}</p>
+
+                <!-- Answer Input by Section Type -->
+                ${renderQuestionInput(q)}
+              </div>
+
+              <!-- Prev / Next Question Buttons -->
+              <div class="flex items-center justify-between gap-3 pt-6 mt-6 border-t border-slate-100">
+                <button
+                  onclick="selectQuestionIndex(${APP_STATE.currentQuestionIdx - 1})"
+                  ${APP_STATE.currentQuestionIdx === 0 ? 'disabled' : ''}
+                  class="px-5 py-2.5 rounded-xl font-bold text-sm border border-slate-200 ${APP_STATE.currentQuestionIdx === 0 ? 'opacity-40 cursor-not-allowed bg-slate-50 text-slate-400' : 'bg-white hover:bg-pastelBlue-50 text-slate-700'}">
+                  ← Previous
+                </button>
+
+                ${APP_STATE.currentQuestionIdx < ASSESSMENT_QUESTIONS.length - 1 ? `
+                  <button onclick="selectQuestionIndex(${APP_STATE.currentQuestionIdx + 1})" class="px-6 py-2.5 rounded-xl bg-pastelBlue-500 hover:bg-pastelBlue-600 text-white font-bold text-sm shadow-xs">
+                    Next Question →
+                  </button>
+                ` : `
+                  <button onclick="openReviewSubmitModal()" class="px-6 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-display font-bold text-sm shadow-sm">
+                    Finish &amp; Review Answers ✓
+                  </button>
+                `}
+              </div>
+            </div>
+
+            <!-- Question Navigator Palette -->
+            <div class="bg-white rounded-3xl p-5 shadow-card border border-pastelBlue-200">
+              <h3 class="font-display text-base font-bold text-slate-800 mb-1">🧭 Question Navigator</h3>
+              <p class="text-xs text-slate-500 mb-3">Klik nomor soal untuk berpindah langsung:</p>
+
+              <div class="grid grid-cols-7 gap-1.5 mb-4">
+                ${ASSESSMENT_QUESTIONS.map((item, idx) => {
+                  const val = APP_STATE.answers[item.id];
+                  const isAnswered = item.section === 'A'
+                    ? typeof val === 'number'
+                    : (typeof val === 'string' && val.trim().length > 0);
+                  const isCurrent = idx === APP_STATE.currentQuestionIdx;
+
+                  let cls = 'bg-slate-100 text-slate-600 border-slate-200 hover:bg-pastelBlue-50';
+                  if (isAnswered) cls = 'bg-emerald-100 text-emerald-800 border-emerald-400 font-extrabold';
+                  if (isCurrent) cls = 'bg-pastelBlue-600 text-white border-pastelBlue-700 font-extrabold ring-2 ring-pastelBlue-300';
+
+                  return `
+                    <button onclick="selectQuestionIndex(${idx})" class="h-9 rounded-xl border text-xs transition ${cls}">
+                      ${idx + 1}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+
+              <div class="flex items-center justify-between text-[11px] font-bold text-slate-500 pt-3 border-t border-slate-100">
+                <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-xs bg-pastelBlue-600 inline-block"></span> Current</span>
+                <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-xs bg-emerald-200 border border-emerald-400 inline-block"></span> Answered</span>
+                <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-xs bg-slate-100 border border-slate-300 inline-block"></span> Empty</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderQuestionInput(q) {
+      if (q.section === 'A') {
+        const selected = APP_STATE.answers[q.id];
+        return `
+          <div class="space-y-3">
+            ${q.options.map((opt, idx) => {
+              const isChosen = selected === idx;
+              return `
+                <button
+                  onclick="recordAnswer('${q.id}', ${idx}, true)"
+                  class="w-full p-4 rounded-2xl border-2 text-left transition flex items-center gap-3 ${isChosen ? 'bg-pastelBlue-50 border-pastelBlue-500 shadow-xs' : 'bg-cream-50/50 border-slate-200 hover:border-pastelBlue-300 hover:bg-white'}">
+                  <span class="w-8 h-8 rounded-xl font-display font-bold text-sm flex items-center justify-center shrink-0 ${isChosen ? 'bg-pastelBlue-500 text-white' : 'bg-white border border-slate-300 text-slate-700'}">
+                    ${String.fromCharCode(65 + idx)}
+                  </span>
+                  <span class="text-sm sm:text-base font-bold text-slate-800">${opt}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      if (q.section === 'B') {
+        const val = APP_STATE.answers[q.id] || '';
+        return `
+          <div class="space-y-3">
+            <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 font-semibold">
+              💡 Petunjuk: ${q.hint}
+            </div>
+            <input
+              type="text"
+              value="${val.replace(/"/g, '&quot;')}"
+              oninput="recordAnswer('${q.id}', this.value, false)"
+              placeholder="Type your short answer here..."
+              class="w-full px-4 py-3.5 rounded-2xl border-2 border-pastelBlue-300 focus:border-pastelBlue-500 focus:outline-none font-bold text-base text-slate-800 bg-cream-50/40"
+            />
+          </div>
+        `;
+      }
+
+      // Section C: Essay
+      const val = APP_STATE.answers[q.id] || '';
+      return `
+        <div class="space-y-3">
+          <div class="p-3.5 rounded-xl bg-purple-50 border border-purple-200 text-xs text-purple-900">
+            <span class="font-extrabold">✨ Writing Tip:</span> ${q.studentTip}
+          </div>
+          <textarea
+            rows="5"
+            oninput="recordAnswer('${q.id}', this.value, false)"
+            placeholder="Write your English sentences clearly here..."
+            class="w-full p-4 rounded-2xl border-2 border-pastelBlue-300 focus:border-pastelBlue-500 focus:outline-none font-semibold text-sm sm:text-base text-slate-800 bg-cream-50/40 leading-relaxed"
+          >${val}</textarea>
+        </div>
+      `;
+    }
+
+    function renderStudentReleasedReview(sub) {
+      const answers = sub.answers || {};
+      const essayScores = sub.essayScores || {};
+      return `
+        <div class="bg-white rounded-3xl p-6 shadow-card border border-pastelBlue-200 space-y-4">
+          <h3 class="font-display text-xl font-bold text-slate-800">📖 Answer Key &amp; Feedback Review</h3>
+          ${ASSESSMENT_QUESTIONS.map((q, idx) => {
+            const userAns = answers[q.id];
+            if (q.section === 'A') {
+              const isRight = userAns === q.correctIndex;
+              return `
+                <div class="p-4 rounded-2xl border ${isRight ? 'bg-emerald-50/60 border-emerald-200' : 'bg-rose-50/60 border-rose-200'}">
+                  <div class="flex items-center justify-between text-xs font-extrabold mb-1">
+                    <span>Q${idx + 1} (Unit ${q.unit})</span>
+                    <span>${isRight ? '✅ Correct (+2)' : '❌ Incorrect (0)'}</span>
+                  </div>
+                  <p class="text-sm font-bold text-slate-800 mb-2">${q.question}</p>
+                  <p class="text-xs text-slate-700">Your Answer: <strong>${typeof userAns === 'number' ? q.options[userAns] : 'No answer'}</strong></p>
+                  <p class="text-xs text-emerald-700 font-bold">Correct Answer: ${q.options[q.correctIndex]}</p>
+                  <p class="text-xs text-slate-500 mt-1 italic">${q.explanation}</p>
+                </div>
+              `;
+            }
+            if (q.section === 'B') {
+              const isRight = checkShortAnswerCorrect(q, userAns);
+              return `
+                <div class="p-4 rounded-2xl border ${isRight ? 'bg-emerald-50/60 border-emerald-200' : 'bg-rose-50/60 border-rose-200'}">
+                  <div class="flex items-center justify-between text-xs font-extrabold mb-1">
+                    <span>Q${idx + 1} Short Answer (Unit ${q.unit})</span>
+                    <span>${isRight ? '✅ Correct (+3)' : '❌ Incorrect (0)'}</span>
+                  </div>
+                  <p class="text-sm font-bold text-slate-800 mb-1">${q.question}</p>
+                  <p class="text-xs text-slate-700">Your Answer: <strong>${userAns || 'No answer'}</strong></p>
+                  <p class="text-xs text-emerald-700 font-bold">Expected Answer: ${q.displayAnswer}</p>
+                </div>
+              `;
+            }
+            const earned = essayScores[q.id] ?? 0;
+            return `
+              <div class="p-4 rounded-2xl border bg-purple-50/50 border-purple-200">
+                <div class="flex items-center justify-between text-xs font-extrabold mb-1">
+                  <span>Q${idx + 1} Essay (Unit ${q.unit})</span>
+                  <span class="text-purple-800">Teacher Score: ${earned} / 7 pts</span>
+                </div>
+                <p class="text-sm font-bold text-slate-800 mb-1">${q.question}</p>
+                <p class="text-xs text-slate-700 bg-white p-2.5 rounded-xl border border-purple-100">Your Essay: ${userAns || '(Empty)'}</p>
+                <p class="text-xs text-slate-500 mt-1">Sample Answer: ${q.sampleAnswer}</p>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 8. PAGE 3: PRIVATE TEACHER DASHBOARD (AUTHENTICATED ACCESS)
+    // =========================================================================
+    // Teacher Access Passcode (Default: "TEACHER-G5" or "NABILA2025")
+    window.handleTeacherLogin = function (e) {
+      e.preventDefault();
+      const input = document.getElementById('teacher-passcode-input');
+      const code = (input ? input.value : '').trim().toUpperCase();
+      if (code === 'TEACHER-G5' || code === 'NABILA2025' || code === 'GURU5') {
+        APP_STATE.teacherAuthenticated = true;
+        sessionStorage.setItem('teacher_auth_g5', 'true');
+        showToast('Welcome back, Teacher! Dashboard unlocked. 👩‍🏫', 'success');
+        renderCurrentView();
+      } else {
+        showToast('Invalid Teacher Passcode. Try TEACHER-G5', 'error');
+      }
+    };
+
+    window.logoutTeacher = function () {
+      APP_STATE.teacherAuthenticated = false;
+      sessionStorage.removeItem('teacher_auth_g5');
+      renderCurrentView();
+    };
+
+    window.selectSubmissionInDashboard = function (subId) {
+      APP_STATE.selectedSubmissionId = subId;
+      const sub = APP_STATE.allSubmissions[subId] || {};
+      APP_STATE.essayScores = sub.essayScores || {};
+      APP_STATE.teacherFeedback = sub.teacherFeedback || '';
+      renderCurrentView();
+    };
+
+    window.setTeacherTab = function (tab) {
+      APP_STATE.teacherTab = tab;
+      renderCurrentView();
+    };
+
+    window.updateEssayRubricScore = function (qId, scoreVal) {
+      APP_STATE.essayScores[qId] = Number(scoreVal);
+      renderCurrentView();
+    };
+
+    window.updateTeacherFeedbackText = function (val) {
+      APP_STATE.teacherFeedback = val;
+    };
+
+    window.saveAllTeacherGrades = async function () {
+      const subId = APP_STATE.selectedSubmissionId;
+      if (!subId) return;
+      await persistTeacherGrading(subId, APP_STATE.essayScores, APP_STATE.teacherFeedback);
+      showToast('Essay scores & teacher feedback saved! 🎉', 'success');
+      renderCurrentView();
+    };
+
+    window.toggleStudentReviewRelease = async function () {
+      const next = !APP_STATE.allowStudentReview;
+      await persistAllowStudentReview(next);
+      showToast(
+        next
+          ? 'Results & Answer Key are now VISIBLE to Kak Nabila!'
+          : 'Results & Answer Key are now HIDDEN from student view.',
+        'info'
+      );
+      renderCurrentView();
+    };
+
+    function renderTeacherDashboard() {
+      // 1. Teacher Authentication Gate
+      if (!APP_STATE.teacherAuthenticated) {
+        return `
+          <div class="max-w-md mx-auto mt-6">
+            <div class="bg-white rounded-3xl shadow-soft border-2 border-pastelBlue-200 p-6 sm:p-8">
+              <div class="w-16 h-16 rounded-2xl bg-pastelBlue-100 text-pastelBlue-700 flex items-center justify-center text-3xl mx-auto mb-4">
+                🔐
+              </div>
+              <h1 class="font-display text-2xl font-bold text-center text-slate-800 mb-1">Teacher Dashboard Login</h1>
+              <p class="text-xs text-center text-slate-500 mb-6">
+                Private monitoring &amp; grading portal for Kak Nabila's English Tutor.
+              </p>
+
+              <form onsubmit="handleTeacherLogin(event)" class="space-y-4">
+                <div>
+                  <label class="block text-xs font-extrabold text-slate-700 uppercase mb-1.5">Teacher Access Passcode</label>
+                  <input
+                    id="teacher-passcode-input"
+                    type="password"
+                    placeholder="Enter passcode..."
+                    class="w-full px-4 py-3 rounded-xl border-2 border-pastelBlue-200 focus:border-pastelBlue-500 focus:outline-none font-bold text-slate-800"
+                    required
+                  />
+                  <p class="text-[11px] text-slate-500 mt-1.5">
+                    Default Tutor Passcode: <code class="px-1.5 py-0.5 rounded bg-slate-100 font-bold text-slate-800">TEACHER-G5</code>
+                  </p>
+                </div>
+
+                <button type="submit" class="w-full py-3 rounded-xl bg-pastelBlue-600 hover:bg-pastelBlue-700 text-white font-display font-bold text-base shadow-md transition">
+                  Unlock Teacher Dashboard →
+                </button>
+              </form>
+            </div>
+          </div>
+        `;
+      }
+
+      // 2. Authenticated Teacher View
+      const submissionsList = Object.values(APP_STATE.allSubmissions);
+      const activeSub = APP_STATE.allSubmissions[APP_STATE.selectedSubmissionId] || submissionsList[0] || {
+        id: 'kak-nabila',
+        studentName: 'Kak Nabila',
+        status: 'not_started',
+        answeredCount: 0,
+        mcScore: 0,
+        mcCorrectCount: 0,
+        saScore: 0,
+        saCorrectCount: 0,
+        answers: {},
+        unitBreakdown: {
+          1: { earned: 0, maxAuto: 13 },
+          2: { earned: 0, maxAuto: 13 },
+          3: { earned: 0, maxAuto: 13 },
+          4: { earned: 0, maxAuto: 13 },
+          5: { earned: 0, maxAuto: 13 }
+        }
+      };
+
+      const essayTotal = Object.values(APP_STATE.essayScores || {}).reduce((acc, v) => acc + (Number(v) || 0), 0);
+      const mcScore = activeSub.mcScore || 0;
+      const saScore = activeSub.saScore || 0;
+      const totalScore = mcScore + saScore + essayTotal;
+      const percentage = Math.round(totalScore); // Out of 100 pts total
+
+      const statusBadge =
+        activeSub.status === 'submitted'
+          ? '<span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">✅ Submitted</span>'
+          : activeSub.status === 'in_progress'
+          ? '<span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold animate-pulse">✍️ Taking Test Live...</span>'
+          : '<span class="px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-extrabold">⏳ Not Started Yet</span>';
+
+      return `
+        <div class="space-y-6">
+          <!-- Top Teacher Control Bar -->
+          <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-soft border border-pastelBlue-200 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-1">
+                <span class="px-2.5 py-0.5 rounded-full bg-pastelBlue-600 text-white text-xs font-extrabold">👩‍🏫 TEACHER PORTAL</span>
+                ${statusBadge}
+              </div>
+              <h1 class="font-display text-2xl sm:text-3xl font-bold text-slate-800">Student Monitoring &amp; SAS 1 Analytics</h1>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button onclick="copyTestLink()" class="px-4 py-2.5 rounded-xl bg-pastelBlue-100 hover:bg-pastelBlue-200 text-pastelBlue-800 text-xs font-extrabold flex items-center gap-1.5">
+                <span>📋</span><span>Salin Link Soal</span>
+              </button>
+              <button onclick="shareAssessmentOnWhatsApp()" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-extrabold flex items-center gap-1.5 shadow-xs">
+                <span>💬</span><span>Bagikan Link Soal ke WhatsApp</span>
+              </button>
+              <button onclick="openShareModal()" class="px-4 py-2.5 rounded-xl bg-pastelBlue-50 hover:bg-pastelBlue-100 text-pastelBlue-700 border border-pastelBlue-200 text-xs font-extrabold">
+                🔗 All URLs
+              </button>
+              <button onclick="logoutTeacher()" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold">
+                Lock
+              </button>
+            </div>
+          </div>
+
+          <!-- Student Live Monitoring Strip -->
+          <div class="bg-gradient-to-r from-pastelBlue-50 to-cream-100 rounded-3xl p-5 border border-pastelBlue-200 grid grid-cols-1 md:grid-cols-4 gap-4 items-center">
+            <div>
+              <div class="text-xs font-extrabold text-slate-500 uppercase">Student Profile</div>
+              ${submissionsList.length > 1 ? `
+                <select onchange="selectSubmissionInDashboard(this.value)" class="mt-1 w-full px-3 py-2 rounded-xl bg-white border border-pastelBlue-300 font-bold text-sm text-slate-800">
+                  ${submissionsList.map((s) => `<option value="${s.id}" ${s.id === activeSub.id ? 'selected' : ''}>${s.studentName}</option>`).join('')}
+                </select>
+              ` : `
+                <div class="font-display text-xl font-bold text-slate-800 mt-0.5">👧 ${activeSub.studentName || 'Kak Nabila'}</div>
+              `}
+            </div>
+
+            <div>
+              <div class="text-xs font-extrabold text-slate-500 uppercase">Live Progress</div>
+              <div class="font-display text-lg font-bold text-pastelBlue-700 mt-0.5">
+                ${activeSub.answeredCount || 0} / 35 Questions Saved
+              </div>
+              <div class="text-[11px] text-slate-500">Latest update: ${activeSub.lastUpdated ? formatTimeClock(activeSub.lastUpdated) : 'Waiting to start'}</div>
+            </div>
+
+            <div>
+              <div class="text-xs font-extrabold text-slate-500 uppercase">Start &amp; Completion Time</div>
+              <div class="text-xs font-bold text-slate-700 mt-1">Start: ${formatTimeClock(activeSub.startTime)}</div>
+              <div class="text-xs font-bold text-slate-700">Duration: ${formatDuration(activeSub.durationSeconds)}</div>
+            </div>
+
+            <div class="flex flex-col items-start md:items-end justify-center">
+              <button onclick="toggleStudentReviewRelease()" class="px-4 py-2.5 rounded-xl text-xs font-extrabold border-2 transition ${APP_STATE.allowStudentReview ? 'bg-emerald-600 text-white border-emerald-700' : 'bg-white text-slate-700 border-slate-300 hover:border-pastelBlue-400'}">
+                ${APP_STATE.allowStudentReview ? '👁️ Results Released to Student' : '🔒 Release Results to Student'}
+              </button>
+              <span class="text-[11px] text-slate-500 mt-1">${APP_STATE.allowStudentReview ? 'Kak Nabila can view score & answers' : 'Answer key hidden until you click'}</span>
+            </div>
+          </div>
+
+          <!-- Score Overview Cards -->
+          <div class="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
+            <div class="bg-white p-4 sm:p-5 rounded-3xl border border-pastelBlue-200 shadow-2xs">
+              <div class="text-xs font-extrabold text-slate-500">Multiple Choice (25)</div>
+              <div class="font-display text-2xl sm:text-3xl font-bold text-pastelBlue-600 mt-1">${mcScore} <span class="text-sm text-slate-400">/ 50</span></div>
+              <div class="text-xs text-slate-500 mt-1">${activeSub.mcCorrectCount || 0} of 25 correct</div>
+            </div>
+
+            <div class="bg-white p-4 sm:p-5 rounded-3xl border border-emerald-200 shadow-2xs">
+              <div class="text-xs font-extrabold text-slate-500">Short Answer (5)</div>
+              <div class="font-display text-2xl sm:text-3xl font-bold text-emerald-600 mt-1">${saScore} <span class="text-sm text-slate-400">/ 15</span></div>
+              <div class="text-xs text-slate-500 mt-1">${activeSub.saCorrectCount || 0} of 5 correct</div>
+            </div>
+
+            <div class="bg-white p-4 sm:p-5 rounded-3xl border border-purple-200 shadow-2xs">
+              <div class="text-xs font-extrabold text-slate-500">Essay Rubric (5)</div>
+              <div class="font-display text-2xl sm:text-3xl font-bold text-purple-600 mt-1">${essayTotal} <span class="text-sm text-slate-400">/ 35</span></div>
+              <div class="text-xs text-slate-500 mt-1">Teacher graded</div>
+            </div>
+
+            <div class="bg-gradient-to-br from-pastelBlue-500 to-sky-600 text-white p-4 sm:p-5 rounded-3xl shadow-md">
+              <div class="text-xs font-extrabold text-pastelBlue-100">Total Final Score</div>
+              <div class="font-display text-3xl sm:text-4xl font-bold mt-1">${totalScore} <span class="text-base text-pastelBlue-100">/ 100</span></div>
+              <div class="text-xs font-bold text-softYellow-300 mt-1">Percentage: ${percentage}%</div>
+            </div>
+
+            <div class="col-span-2 lg:col-span-1 bg-white p-4 sm:p-5 rounded-3xl border border-amber-200 shadow-2xs">
+              <div class="text-xs font-extrabold text-slate-500">Completion Time</div>
+              <div class="font-display text-2xl font-bold text-amber-600 mt-1">${formatDuration(activeSub.durationSeconds)}</div>
+              <div class="text-xs text-slate-500 mt-1">${activeSub.status === 'submitted' ? 'Completed' : 'In progress'}</div>
+            </div>
+          </div>
+
+          <!-- Teacher Dashboard Navigation Sub-Tabs -->
+          <div class="flex flex-wrap gap-2 border-b border-pastelBlue-200 pb-3">
+            <button onclick="setTeacherTab('overview')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition ${APP_STATE.teacherTab === 'overview' ? 'bg-slate-800 text-white' : 'bg-white text-slate-700 border border-slate-200'}">
+              📊 Unit Analytics &amp; Recommendations
+            </button>
+            <button onclick="setTeacherTab('review')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition ${APP_STATE.teacherTab === 'review' ? 'bg-slate-800 text-white' : 'bg-white text-slate-700 border border-slate-200'}">
+              📝 Answer Review &amp; Essay Grading (35 Qs)
+            </button>
+            <button onclick="setTeacherTab('setup')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition ${APP_STATE.teacherTab === 'setup' ? 'bg-slate-800 text-white' : 'bg-white text-slate-700 border border-slate-200'}">
+              ⚙️ Database &amp; Deployment Guide
+            </button>
+          </div>
+
+          ${APP_STATE.teacherTab === 'overview' ? renderTeacherOverviewTab(activeSub) : ''}
+          ${APP_STATE.teacherTab === 'review' ? renderTeacherReviewTab(activeSub) : ''}
+          ${APP_STATE.teacherTab === 'setup' ? renderTeacherSetupGuideTab() : ''}
+        </div>
+      `;
+    }
+
+    function renderTeacherOverviewTab(sub) {
+      const breakdown = sub.unitBreakdown || {
+        1: { earned: 0, maxAuto: 13 },
+        2: { earned: 0, maxAuto: 13 },
+        3: { earned: 0, maxAuto: 13 },
+        4: { earned: 0, maxAuto: 13 },
+        5: { earned: 0, maxAuto: 13 }
+      };
+      const recs = generateRecommendations(sub);
+
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Unit Performance Chart -->
+          <div class="bg-white rounded-3xl p-6 shadow-card border border-pastelBlue-200">
+            <h3 class="font-display text-lg font-bold text-slate-800 mb-1">📈 Unit Performance Analysis (Auto-Graded Sections A &amp; B)</h3>
+            <p class="text-xs text-slate-500 mb-5">Accuracy across all 5 Grade 5 Semester 1 units (13 points per unit):</p>
+
+            <div class="space-y-4">
+              ${UNITS_DATA.map((u) => {
+                const st = breakdown[u.id] || { earned: 0, maxAuto: 13 };
+                const pct = Math.round((st.earned / st.maxAuto) * 100);
+                const barColor = pct >= 80 ? 'bg-emerald-500' : pct >= 55 ? 'bg-pastelBlue-500' : 'bg-amber-500';
+                return `
+                  <div>
+                    <div class="flex items-center justify-between text-xs font-extrabold mb-1">
+                      <span class="text-slate-800">${u.code}: ${u.topic}</span>
+                      <span class="text-slate-700">${st.earned}/${st.maxAuto} pts (${pct}%)</span>
+                    </div>
+                    <div class="w-full h-3.5 bg-slate-100 rounded-full overflow-hidden">
+                      <div class="h-full ${barColor} rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Personalized Learning Recommendations -->
+          <div class="bg-white rounded-3xl p-6 shadow-card border border-pastelBlue-200">
+            <h3 class="font-display text-lg font-bold text-slate-800 mb-1">💡 Personalized Learning Recommendations</h3>
+            <p class="text-xs text-slate-500 mb-4">Automatically generated from Kak Nabila's actual test responses:</p>
+
+            <div class="space-y-3">
+              ${recs.map((r) => {
+                const style =
+                  r.type === 'strength'
+                    ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
+                    : r.type === 'improve'
+                    ? 'bg-amber-50 border-amber-200 text-amber-900'
+                    : 'bg-pastelBlue-50 border-pastelBlue-200 text-pastelBlue-900';
+                return `
+                  <div class="p-3.5 rounded-2xl border text-xs sm:text-sm font-semibold ${style}">
+                    ${r.text}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTeacherReviewTab(sub) {
+      const answers = sub.answers || {};
+
+      return `
+        <div class="space-y-6">
+          <!-- Essay Grading & Teacher Feedback Panel -->
+          <div class="bg-white rounded-3xl p-6 shadow-soft border-2 border-purple-200">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <div>
+                <h3 class="font-display text-xl font-bold text-slate-800">✍️ Section C: Manual Essay Grading &amp; Rubric</h3>
+                <p class="text-xs text-slate-500">Assign 0–7 points per essay question using the rubric below, then click Save Grades.</p>
+              </div>
+              <button onclick="saveAllTeacherGrades()" class="px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-display font-bold text-sm shadow-sm">
+                💾 Save Essay Grades &amp; Feedback
+              </button>
+            </div>
+
+            <div class="space-y-4 mb-5">
+              ${ASSESSMENT_QUESTIONS.filter((q) => q.section === 'C').map((q) => {
+                const studentText = answers[q.id] || '';
+                const currentScore = APP_STATE.essayScores[q.id] ?? 0;
+                return `
+                  <div class="p-4 rounded-2xl bg-purple-50/40 border border-purple-200">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                      <span class="font-display font-bold text-sm text-purple-900">${q.id} • Unit ${q.unit}</span>
+                      <div class="flex items-center gap-2">
+                        <label class="text-xs font-extrabold text-slate-700">Score (0–7):</label>
+                        <select onchange="updateEssayRubricScore('${q.id}', this.value)" class="px-3 py-1.5 rounded-xl bg-white border-2 border-purple-300 font-extrabold text-xs text-purple-900">
+                          ${[0, 1, 2, 3, 4, 5, 6, 7].map((pt) => `<option value="${pt}" ${Number(currentScore) === pt ? 'selected' : ''}>${pt} pts</option>`).join('')}
+                        </select>
+                      </div>
+                    </div>
+                    <p class="text-xs sm:text-sm font-bold text-slate-800 mb-2">${q.question}</p>
+                    <div class="p-3 rounded-xl bg-white border border-purple-100 text-xs sm:text-sm text-slate-800 mb-2">
+                      <span class="font-extrabold text-pastelBlue-700">Student Response:</span>
+                      <p class="mt-1 whitespace-pre-wrap">${studentText || '(No essay written yet)'}</p>
+                    </div>
+                    <div class="text-[11px] text-slate-600">
+                      <strong>Rubric:</strong> ${q.rubric}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <!-- Overall Teacher Feedback -->
+            <div>
+              <label class="block text-xs font-extrabold text-slate-700 uppercase mb-1.5">👩‍🏫 Overall Teacher Feedback for Kak Nabila:</label>
+              <textarea
+                rows="3"
+                oninput="updateTeacherFeedbackText(this.value)"
+                placeholder="Write encouraging feedback for Kak Nabila..."
+                class="w-full p-3.5 rounded-2xl border-2 border-pastelBlue-200 focus:border-pastelBlue-500 focus:outline-none text-sm text-slate-800"
+              >${APP_STATE.teacherFeedback || ''}</textarea>
+            </div>
+          </div>
+
+          <!-- Complete 30-Question Auto-Graded Review (Sections A & B) -->
+          <div class="bg-white rounded-3xl p-6 shadow-card border border-pastelBlue-200">
+            <h3 class="font-display text-lg font-bold text-slate-800 mb-4">📋 Sections A &amp; B Complete Answer Inspection (Q1–Q30)</h3>
+            <div class="space-y-3">
+              ${ASSESSMENT_QUESTIONS.filter((q) => q.section !== 'C').map((q, i) => {
+                const ans = answers[q.id];
+                if (q.section === 'A') {
+                  const isRight = ans === q.correctIndex;
+                  return `
+                    <div class="p-3.5 rounded-2xl border ${isRight ? 'bg-emerald-50/40 border-emerald-200' : 'bg-rose-50/40 border-rose-200'}">
+                      <div class="flex items-center justify-between text-xs font-extrabold mb-1">
+                        <span>${q.id} (Unit ${q.unit} • MC)</span>
+                        <span>${isRight ? '✅ Correct (+2)' : '❌ Incorrect (0)'}</span>
+                      </div>
+                      <p class="text-xs sm:text-sm font-bold text-slate-800 mb-1">${q.question}</p>
+                      <div class="flex flex-wrap gap-4 text-xs">
+                        <span>Student: <strong>${typeof ans === 'number' ? `${String.fromCharCode(65 + ans)}. ${q.options[ans]}` : '—'}</strong></span>
+                        <span class="text-emerald-700 font-bold">Key: ${String.fromCharCode(65 + q.correctIndex)}. ${q.options[q.correctIndex]}</span>
+                      </div>
+                    </div>
+                  `;
+                }
+                const isRight = checkShortAnswerCorrect(q, ans);
+                return `
+                  <div class="p-3.5 rounded-2xl border ${isRight ? 'bg-emerald-50/40 border-emerald-200' : 'bg-rose-50/40 border-rose-200'}">
+                    <div class="flex items-center justify-between text-xs font-extrabold mb-1">
+                      <span>${q.id} (Unit ${q.unit} • Short Answer)</span>
+                      <span>${isRight ? '✅ Correct (+3)' : '❌ Incorrect (0)'}</span>
+                    </div>
+                    <p class="text-xs sm:text-sm font-bold text-slate-800 mb-1">${q.question}</p>
+                    <div class="flex flex-wrap gap-4 text-xs">
+                      <span>Student Typed: <strong>${ans || '—'}</strong></span>
+                      <span class="text-emerald-700 font-bold">Accepted Key: ${q.displayAnswer}</span>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTeacherSetupGuideTab() {
+      const { learnUrl, testUrl, teacherUrl } = getShareableUrls();
+      return `
+        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-card border border-pastelBlue-200 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h3 class="font-display text-xl font-bold text-slate-800">🛠️ Database, Shareable URLs &amp; Deployment Instructions</h3>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="copyTestLink()" class="px-3.5 py-2 rounded-xl bg-pastelBlue-100 hover:bg-pastelBlue-200 text-pastelBlue-800 text-xs font-extrabold">📋 Salin Link Soal</button>
+              <button onclick="shareAssessmentOnWhatsApp()" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-extrabold">💬 Bagikan Link Soal ke WhatsApp</button>
+            </div>
+          </div>
+
+          ${renderHostingHelperBanner()}
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div class="p-4 rounded-2xl bg-pastelBlue-50 border border-pastelBlue-200">
+              <div class="text-xs font-extrabold text-pastelBlue-700 mb-1">Student Learning URL</div>
+              <code class="text-xs break-all text-slate-800">${learnUrl}</code>
+            </div>
+            <div class="p-4 rounded-2xl bg-cream-100 border border-amber-200">
+              <div class="text-xs font-extrabold text-amber-800 mb-1">Student Assessment URL</div>
+              <code class="text-xs break-all text-slate-800">${testUrl}</code>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-100 border border-slate-200">
+              <div class="text-xs font-extrabold text-slate-700 mb-1">Teacher Dashboard URL</div>
+              <code class="text-xs break-all text-slate-800">${teacherUrl}</code>
+            </div>
+          </div>
+
+          <div class="space-y-3 text-xs sm:text-sm text-slate-700 leading-relaxed">
+            <h4 class="font-display font-bold text-base text-slate-800">1. How Persistent Cloud Storage Works</h4>
+            <p>
+              This platform connects directly to <strong>Firebase Firestore &amp; Firebase Authentication</strong> using real-time <code>onSnapshot</code> listeners. When Kak Nabila opens the Assessment URL on her phone, tablet, or laptop, every answer is saved automatically and reflected immediately in your Teacher Dashboard.
+            </p>
+
+            <h4 class="font-display font-bold text-base text-slate-800">2. Deploying to Your Own Domain (Firebase Hosting / Vercel / Netlify)</h4>
+            <ol class="list-decimal list-inside space-y-1.5 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+              <li>Create a free project at <strong>console.firebase.google.com</strong>, enable <strong>Authentication (Anonymous)</strong> and <strong>Cloud Firestore</strong>.</li>
+              <li>Copy your Firebase Web App config object into <code>window.__firebase_config</code> in this single HTML file.</li>
+              <li>Deploy this single <code>index.html</code> file to <strong>Firebase Hosting</strong> (<code>firebase deploy</code>), <strong>Netlify Drop</strong>, or <strong>Vercel</strong> for an instant HTTPS link.</li>
+              <li>Click <strong>"Share Test Link via WhatsApp"</strong> in the Teacher Dashboard to send the <code>#/test</code> URL directly to Kak Nabila!</li>
+            </ol>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 9. ROOT RENDERER & BOOTSTRAP
+    // =========================================================================
+    function renderCurrentView() {
+      const root = document.getElementById('app-root');
+      if (!root) return;
+
+      if (APP_STATE.route === 'test') {
+        root.innerHTML = renderTestPage();
+      } else if (APP_STATE.route === 'teacher') {
+        root.innerHTML = renderTeacherDashboard();
+      } else {
+        root.innerHTML = renderLearningRoom();
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      APP_STATE.route = parseRouteFromHash();
+      updateNavPills();
+      renderCurrentView();
+      initFirebaseBackend();
+    });
+  </script>
+</body>
+</html>
